@@ -734,14 +734,14 @@ export const OLL_CASES: Case[] = [
   oll(
     "oll-11",
     "Lightning Shapes",
-    "Downstairs",
+    "Upstairs",
     a("r' (R2 U R' U R U2 R') U M'", "r' R2 U R' U R U2 R' U M'"),
     "M (Sune) U M'",
   ),
   oll(
     "oll-12",
     "Lightning Shapes",
-    "Upstairs",
+    "Downstairs",
     a("M' (R' U' R U' R' U2 R) U' M", "M' R' U' R U' R' U2 R U' M"),
     "M' (~Sune~) U' M",
   ),

@@ -42,8 +42,8 @@ Alg status: "algs[0]" means it is already the case's first alg. "new" means it i
 | Solved Corners | H | `(R U R' U') M' (U R U' r')` (algs[0]) | oll-57 | OLL 57 | yes | Name collides with oll-21 (see decision 1) |
 | Lightning Bolts | Lightning | `r U R' U R U2' r'` (algs[0]) | oll-7 | OLL 7 | yes | Name "Lightning" |
 | Lightning Bolts | Reverse Lightning | `r' U' R U' R' U2 r` (new, needs U2 first)<br>`y2 l' U' L U' L' U2 l` (new, needs U2 first) | oll-8 | OLL 8 | rotated U2 | Name "Reverse Lightning". Add both as alternates with U2 prefix |
-| Lightning Bolts | Downstairs | `r' (R2 U R' U R U2 R') U M'` (algs[0]) | oll-11 | OLL 11 | yes | Name "Downstairs" |
-| Lightning Bolts | Upstairs | `M' (R' U' R U' R' U2 R) U' M` (new) | oll-12 | OLL 12 | yes | Name "Upstairs". Add alg as alternate (algs[0] eligible) |
+| Lightning Bolts | Upstairs | `r' (R2 U R' U R U2 R') U M'` (algs[0]) | oll-11 | OLL 11 | yes | Name "Upstairs" |
+| Lightning Bolts | Downstairs | `M' (R' U' R U' R' U2 R) U' M` (new) | oll-12 | OLL 12 | yes | Name "Downstairs". Add alg as alternate (algs[0] eligible) |
 | Lightning Bolts | Big Lightning | `R' F (R U R' U') F' U R` (new, needs U2 first) | oll-40 | OLL 40 | rotated U2 | Name "Big Lightning". Add as alternate with U2 prefix |
 | Lightning Bolts | Lefty Big Lightning | `L F' (L' U' L U) F U' L'` (new, needs U2 first)<br>`y2 (R U R') (F' U' F) (U R U2 R')` (new, needs U2 first) | oll-39 | OLL 39 | rotated U2 | Name "Lefty Big Lightning". Add both as alternates with U2 prefix |
 | P-shapes | P | `f (R U R' U') f'` (new, needs U2 first)<br>`y2 F (U R U' R') F'` (new, needs U2 first) | oll-44 | OLL 44 | rotated U2 | Name "P". Add both as alternates with U2 prefix |
@@ -93,7 +93,7 @@ The PDF writes "X, aka Super lip" with no closing parenthesis on its alg. The ta
 
 1. **"H" collision.** The PDF calls OLL 21 "Cross" and OLL 57 "H". The app calls OLL 21 "H" (the 2-Look name). Recommendation: keep oll-21 as "H" and add alias "Cross". Leave oll-57 as "OLL 57" with alias "H" so two cards never show the same name.
 2. **Names not fit for UI copy.** The PDF names OLL 3 and OLL 4 after a hate group. Recommendation: do not use them anywhere, not even as aliases. Keep "OLL 3" and "OLL 4". OLL 29 and 30 are "WTF" and "Anti-WTF". Your call: adopt them or keep the numbers.
-3. **algs[0] policy.** 12 new algs solve the app picture as is: the only or first PDF alg of Upstairs, Anti-Couch, Mounted Fish, X and OLL 4, and the second PDF alg of Sune, Anti-Sune, Headlights, Streetlights, Gun, WTF and Crown. STATE says: alternate unless it solves the picture exactly. These do, so they could become algs[0]. Promoting one changes `setupCube` (permutation only; the masked OLL picture stays the same), so the 3D start state changes. Recommendation: add all of them as alternates and change no algs[0]. That keeps each picture and 3D state stable.
+3. **algs[0] policy.** 12 new algs solve the app picture as is: the only or first PDF alg of Downstairs, Anti-Couch, Mounted Fish, X and OLL 4, and the second PDF alg of Sune, Anti-Sune, Headlights, Streetlights, Gun, WTF and Crown. STATE says: alternate unless it solves the picture exactly. These do, so they could become algs[0]. Promoting one changes `setupCube` (permutation only; the masked OLL picture stays the same), so the 3D start state changes. Recommendation: add all of them as alternates and change no algs[0]. That keeps each picture and 3D state stable.
 4. **AUF prefixes.** 18 cases have a PDF picture that is the app picture after a U turn. Two ways to handle them:
    - (a) Store the PDF alg as an alternate with the AUF in front, following the existing pattern in oll-24 and oll-25 (`U (R U R) D ...`). The app picture stays as it is.
    - (b) Make the PDF alg algs[0] so the app picture turns to match the PDF.

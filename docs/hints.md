@@ -20,8 +20,8 @@ Names are PDF names (docs/oll-mapping.md). "Anti-Nazi" and "Nazi" are keys from 
 | H (oll-57) | `(sexy) M' (thick insert)` |
 | Lightning | `Wide Sune` |
 | Reverse Lightning | `~Lightning*~ [*Wide Sune]` |
-| Downstairs | `M (Sune) U M'` |
-| Upstairs | `M' (~Sune~) U' M` |
+| Upstairs | `M (Sune) U M'` |
+| Downstairs | `M' (~Sune~) U' M` |
 | Big Lightning | `R' F (sexy) F' U R` |
 | Lefty Big Lightning | `\|\|Big Lightning*\|\| [*R' F (sexy) F' U R]` |
 | P | `f (sexy) f'` |
