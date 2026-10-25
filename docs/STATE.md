@@ -11,10 +11,9 @@ None. Owner is happy with the product. Only owner-side work is left (Next).
 - Legend, PRODUCT.md, DESIGN.md, card cleanup, toggles menu (2026-10-22 to 10-23).
 - UI fixes (2026-10-23), commits 8ca8c9c..cd092ae. Owner confirmed in browser.
 - Cleanup (2026-10-23): dev dependencies pinned to the lockfile, DECISIONS.md line 13 split, CSS exempt from the 200-line rule. Open decisions closed (see DECISIONS.md 2026-10-23). Unchecked browser items accepted as is by the owner.
-- Squeegee swap (2026-10-25), commit 0a743d7: oll-16 is now Squeegee, oll-15 is Anti-Squeegee. The oll-15 hint now references ~Squeegee*~. Same swap in docs/hints.md and docs/oll-mapping.md. Ids unchanged. Not yet confirmed in browser. npm run check exit 0, 7580 tests.
+- Squeegee swap (2026-10-25), commit 0a743d7: oll-16 is now Squeegee, oll-15 is Anti-Squeegee. The oll-15 hint now references ~Squeegee*~. Same swap in docs/hints.md and docs/oll-mapping.md. Ids unchanged. Owner confirmed in browser. npm run check exit 0, 7580 tests.
 
 ## Next (owner)
-- Check OLL 15 and 16 names in the browser. Clear the oll-15 note and run Load My Hints to pick up the new hint.
 - README. Owner writes it. Credit CubeHead.
 - Push main to origin. Pushing deploys production.
 
