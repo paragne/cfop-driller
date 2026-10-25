@@ -46,8 +46,8 @@ Names are PDF names (docs/oll-mapping.md). "Anti-Nazi" and "Nazi" are keys from 
 | Rice Cooker | `(Su) R U' y (R U' R') F'` |
 | Streetlights | `(r U r') 2(insert) (r U' r')` |
 | Highway | `(Ne) (~Sune~[:6]) F R F'` |
-| Anti-Squeegee | `(r U r') (sexy) (r U' r')` |
-| Squeegee | `~Anti-Squeegee*~ [*(r U r') (sexy) (r U' r')]` |
+| Squeegee | `(r U r') (sexy) (r U' r')` |
+| Anti-Squeegee | `~Squeegee*~ [*(r U r') (sexy) (r U' r')]` |
 | Gun | `F (insert ∧ last R2) F' R (insert)        also = (Kite)⁻¹` |
 | Anti-Gun | `(sledge[:3]) U (sledge[:3])⁻¹ (F U' F')` |
 | Poodle | `(Sune) (T*) [*F (sexy) F']` |

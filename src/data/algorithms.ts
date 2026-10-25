@@ -906,16 +906,16 @@ export const OLL_CASES: Case[] = [
   oll(
     "oll-16",
     "Knight Moves",
-    "Anti-Squeegee",
+    "Squeegee",
     a("(r U r') (R U R' U') (r U' r')", "r U r' R U R' U' r U' r'"),
     "(r U r') (sexy) (r U' r')",
   ),
   oll(
     "oll-15",
     "Knight Moves",
-    "Squeegee",
+    "Anti-Squeegee",
     a("(r' U' r) (R' U' R U) (r' U r)", "r' U' r R' U' R U r' U r"),
-    "~Anti-Squeegee*~\n[*(r U r') (sexy) (r U' r')]",
+    "~Squeegee*~\n[*(r U r') (sexy) (r U' r')]",
   ),
   oll(
     "oll-13",

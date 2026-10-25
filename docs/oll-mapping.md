@@ -68,8 +68,8 @@ Alg status: "algs[0]" means it is already the case's first alg. "new" means it i
 | Lines | Rice Cooker | `(R U R' U R U') y (R U' R') F'` (new, needs U2 first)<br>`(R' U' R U' R' U) y' (R' U R) B` (new, needs U2 first) | oll-52 | OLL 52 | rotated U2 | Name "Rice Cooker". Add both as alternates with U2 prefix. Both rotate mid-alg (see decision 5) |
 | Lines | Streetlights | `r U r' (U R U' R') (U R U' R') r U' r'` (algs[0])<br>`r' U' r (U' R' U R) (U' R' U R) r' U r` (new) | oll-56 | OLL 56 | yes | Name "Streetlights". Add 2nd alg as alternate |
 | Lines | Highway | `R U2 R2 (U' R U' R') U2 F R F'` (new, needs U first)<br>`y (R' F R U) (R U' R2' F') R2 U' R' (U R U R')` (new, needs U first) | oll-55 | OLL 55 | rotated U | Name "Highway". Add both as alternates with U prefix |
-| Knight Moves | Squeegee | `(r' U' r) (R' U' R U) (r' U r)` (new, needs U2 first)<br>`y2 l' U' l (L' U' L U) l' U l` (new, needs U2 first) | oll-15 | OLL 15 | rotated U2 | Name "Squeegee". Add both as alternates with U2 prefix |
-| Knight Moves | Anti-Squeegee | `(r U r') (R U R' U') (r U' r')` (algs[0]) | oll-16 | OLL 16 | yes | Name "Anti-Squeegee" |
+| Knight Moves | Anti-Squeegee | `(r' U' r) (R' U' R U) (r' U r)` (new, needs U2 first)<br>`y2 l' U' l (L' U' L U) l' U l` (new, needs U2 first) | oll-15 | OLL 15 | rotated U2 | Name "Anti-Squeegee". Add both as alternates with U2 prefix |
+| Knight Moves | Squeegee | `(r U r') (R U R' U') (r U' r')` (algs[0]) | oll-16 | OLL 16 | yes | Name "Squeegee" |
 | Knight Moves | Gun | `F U R U' R2' F' R U (R U' R')` (algs[0])<br>`(r U' r') (U' r U r') (F' U F)` (new) | oll-13 | OLL 13 | yes | Name "Gun". Add 2nd alg as alternate |
 | Knight Moves | Anti-Gun | `(R' F R) (U R' F' R) (F U' F')` (algs[0])<br>`(r' U r) (U r' U' r) y (R U' R')` (new, needs U2 first) | oll-14 | OLL 14 | yes | Name "Anti-Gun". Add 2nd alg as alternate with U2 prefix |
 | Awkward Shapes | Poodle | `(R U R' U R U2' R') F (R U R' U') F'` (algs[0]) | oll-41 | OLL 41 | yes | Name "Poodle" |
