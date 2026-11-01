@@ -883,8 +883,8 @@ export const OLL_CASES: Case[] = [
     "oll-52",
     "Line Shapes",
     "Rice Cooker",
-    a("U R' U' F R' F' R F R' F' R U R", "U R' U' F R' F' R F R' F' R U R"),
-    "U · [R' U': 2(hedge)]",
+    a("R' U' F R' F' R F R' F' R U R", "R' U' F R' F' R F R' F' R U R"),
+    "[R' U': 2(hedge)]",
   ),
   oll(
     "oll-56",
@@ -936,8 +936,8 @@ export const OLL_CASES: Case[] = [
     "oll-29",
     "Awkward Shapes",
     "WTF",
-    a("U' M U R U R' U' R' F R F' M'", "U' M U R U R' U' R' F R F' M'"),
-    "U' · M U · Key · M'",
+    a("M U R U R' U' R' F R F' M'", "M U R U R' U' R' F R F' M'"),
+    "M U · Key · M'",
   ),
   oll(
     "oll-30",

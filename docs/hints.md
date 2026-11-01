@@ -33,7 +33,7 @@ OLL 1 to 20 and 28 to 57 come from docs/oll.csv (2026-11-01), the owner's final 
 | Bunny (oll-19) | `M U · sexy · M' · sledge` |
 | X (oll-20) | `M U · sexy · M2 · thick insert` |
 | Arrow (oll-28) | `fat sexy · M · insert` |
-| WTF (oll-29) | `U' · M U · Key · M'` |
+| WTF (oll-29) | `M U · Key · M'` |
 | Anti-WTF (oll-30) | `[F: U · 2(Ne U')]` |
 | Couch (oll-31) | `R' U' · [F: insert] · R` |
 | Anti-Couch (oll-32) | `S · thick Key` |
@@ -56,7 +56,7 @@ OLL 1 to 20 and 28 to 57 come from docs/oll.csv (2026-11-01), the owner's final 
 | Squeezy (oll-49) | `r U' r2 U r2 U r2 U' r` |
 | Anti-Squeezy (oll-50) | `~r U' r2 U r2 U r2 U' r~` |
 | Ant (oll-51) | `[f: 2(sexy)]` |
-| Rice Cooker (oll-52) | `U · [R' U': 2(hedge)]` |
+| Rice Cooker (oll-52) | `[R' U': 2(hedge)]` |
 | Anti-Frying Pan (oll-53) | `~Wide Cross~` |
 | Frying Pan (oll-54) | `Wide Cross` |
 | Highway (oll-55) | `Ne · ~Sune~ · sledge` |
