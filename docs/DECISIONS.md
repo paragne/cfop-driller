@@ -59,3 +59,4 @@ Format: date | decision | reason. Append only.
 2026-11-01 | Notepad stores plain text with a small markup subset, rendered as DOM nodes | Raw HTML from import files is an XSS path on a public site
 2026-11-01 | No full-solve timer; per-case timing in Drill is candidate task 13 | The app drills cases, full-solve timers already exist
 2026-11-01 | Reference photos live in references/, not docs/ | docs/ is tracked and the repo is public
+2026-11-01 | Status banner has two kinds: show() stays until closed or a save works (save failures), notify() closes after 10 s or on leaving home (menu notices) | A save failure must stay visible; menu feedback is only about what just happened
