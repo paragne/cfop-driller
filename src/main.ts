@@ -145,6 +145,7 @@ const cardMenu = createCardMenu({
   onNames: () => handle("toggleNames"),
   onToggle: (key) => commit(setPref(progress, key, !progress.prefs[key])),
   onGuided: (on) => commit(setGuided(progress, on)),
+  onView: (on) => commit(setPref(progress, "threeD", on)),
   touchPrimary,
   onOpenChange: (open) => topbar.setMenuOpen(open),
   trigger: topbar.menuButton,

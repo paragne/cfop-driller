@@ -2,12 +2,13 @@ import type { Progress } from "../lib/progress.ts";
 import { el, keyedButton, toggleButton } from "./dom.ts";
 import { dismissable } from "./panel.ts";
 
-export type CardPref = "showSolutions" | "showNotes" | "showHotkeys" | "crossAllStickers" | "threeD";
+export type CardPref = "showSolutions" | "showNotes" | "showHotkeys" | "crossAllStickers";
 
 type Handlers = {
   onNames: () => void;
   onToggle: (key: CardPref) => void;
   onGuided: (on: boolean) => void;
+  onView: (threeD: boolean) => void;
   // A touch-primary device has no keyboard to label, so the toggle never
   // shows there, regardless of the stored pref.
   touchPrimary: boolean;
@@ -17,7 +18,7 @@ type Handlers = {
 
 // Card behavior, not session setup, so it opens from the card screens and the
 // home screen's menu carries only data.
-export function createCardMenu({ onNames, onToggle, onGuided, touchPrimary, onOpenChange, trigger }: Handlers) {
+export function createCardMenu({ onNames, onToggle, onGuided, onView, touchPrimary, onOpenChange, trigger }: Handlers) {
   const blind = toggleButton("Blind", () => onGuided(false));
   const guided = toggleButton("Guided", () => onGuided(true));
   const names = keyedButton("toggle", "Names", "n", onNames);
@@ -25,15 +26,18 @@ export function createCardMenu({ onNames, onToggle, onGuided, touchPrimary, onOp
   const autoReveal = toggleButton("Auto-reveal", () => onToggle("showSolutions"));
   const hotkeys = toggleButton("Hotkeys", () => onToggle("showHotkeys"));
   const allStickers = toggleButton("All stickers", () => onToggle("crossAllStickers"));
-  const threeD = toggleButton("3D", () => onToggle("threeD"));
+  const flat = toggleButton("2D", () => onView(false));
+  const threeD = toggleButton("3D", () => onView(true));
   hotkeys.hidden = touchPrimary;
   const presets = el("div", "presets");
   presets.append(blind, guided);
   const toggles = el("div", "card-prefs");
-  toggles.append(names.node, notes, autoReveal, hotkeys, allStickers, threeD);
+  toggles.append(names.node, notes, autoReveal, hotkeys, allStickers);
+  const view = el("div", "view");
+  view.append(flat, threeD);
   const element = el("section", "data card-menu");
   element.hidden = true;
-  element.append(presets, toggles);
+  element.append(presets, toggles, view);
 
   return {
     element,
@@ -49,8 +53,9 @@ export function createCardMenu({ onNames, onToggle, onGuided, touchPrimary, onOp
       hotkeys.setAttribute("aria-pressed", String(prefs.showHotkeys));
       allStickers.setAttribute("aria-pressed", String(prefs.crossAllStickers));
       // A mode, not a per-card choice, so it stays pressed from card to card.
+      flat.setAttribute("aria-pressed", String(!prefs.threeD));
       threeD.setAttribute("aria-pressed", String(prefs.threeD));
-      threeD.hidden = !threeDAvailable;
+      view.hidden = !threeDAvailable;
       // Cross has no case to name or note and nothing to auto-reveal; the
       // sticker toggle is the one card setting it adds.
       const crossing = prefs.mode === "cross";
