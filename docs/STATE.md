@@ -6,7 +6,7 @@ Updated: 2026-11-01 (OLL from docs/oll.csv)
 Task 1 (OLL from docs/oll.csv) is committed, waiting for the owner to check it in the browser. Then task 2.
 
 ## Tasks (owner request 2026-11-01, one per session, in order)
-1. OLL from docs/oll.csv. Done, commit ecda31c, awaiting browser check.
+1. OLL from docs/oll.csv. Done, commit ecda31c plus the oll-29/52 AUF follow-up. Owner confirmed in browser except oll-29/52, awaiting recheck.
 2. Status banner (after Load/Clear) closes after 10 s, on page change, or via an x button.
 3. Card menu: divider, then a 2D/3D section at the bottom. Mutually exclusive buttons, 2D on by default.
 4. Undo in every mode. Must also roll back the SRS grade that was recorded.
@@ -28,7 +28,7 @@ Task 1 (OLL from docs/oll.csv) is committed, waiting for the owner to check it i
 - Cleanup (2026-10-23): dev dependencies pinned to the lockfile, DECISIONS.md line 13 split, CSS exempt from the 200-line rule. Open decisions closed (see DECISIONS.md 2026-10-23). Unchecked browser items accepted as is by the owner.
 - Squeegee swap (2026-10-25), commit 0a743d7: oll-16 is now Squeegee, oll-15 is Anti-Squeegee. The oll-15 hint now references ~Squeegee*~. Same swap in docs/hints.md and docs/oll-mapping.md. Ids unchanged. Owner confirmed in browser. npm run check exit 0, 7580 tests.
 - Stairs swap (2026-10-25), commit 1005f61: oll-11 is now Upstairs, oll-12 is Downstairs. Hints unchanged (neither names the other). Same swap in docs/hints.md and docs/oll-mapping.md (rows 45-46 and the algs[0] note). Ids unchanged. Owner confirmed in browser. npm run check exit 0, 7580 tests.
-- OLL from docs/oll.csv (2026-11-01), commit ecda31c: names, algs and formulas (as hints) for OLL 1-20 and 28-57 copied exactly. 21-27 unchanged. Ids unchanged. oll-29 and oll-52 diagrams turn 90 degrees (new algs start with U' and U). The verify.test.ts regrip fixture moved from oll-29 to f2l-adv-edge-up-2, owner approved. npm run check exit 0, 7580 tests.
+- OLL from docs/oll.csv (2026-11-01), commit ecda31c: names, algs and formulas (as hints) for OLL 1-20 and 28-57 copied exactly. 21-27 unchanged. Ids unchanged. Follow-up commit: the owner dropped the leading U' (oll-29) and U (oll-52) from the CSV, so both diagrams start in the solving orientation with no AUF. The verify.test.ts regrip fixture moved from oll-29 to f2l-adv-edge-up-2, owner approved. npm run check exit 0, 7580 tests.
 
 ## Next (owner)
 - README. Owner writes it. Credit CubeHead.
