@@ -60,3 +60,4 @@ Format: date | decision | reason. Append only.
 2026-11-01 | No full-solve timer; per-case timing in Drill is candidate task 13 | The app drills cases, full-solve timers already exist
 2026-11-01 | Reference photos live in references/, not docs/ | docs/ is tracked and the repo is public
 2026-11-01 | Status banner has two kinds: show() stays until closed or a save works (save failures), notify() closes after 10 s or on leaving home (menu notices) | A save failure must stay visible; menu feedback is only about what just happened
+2026-11-01 | Card menu 2D/3D is a radio pair at the bottom; pressing the active one does nothing; the whole section hides without WebGL2 | Two views of one card, not an on/off aid; a lone 2D button with no 3D would be noise
