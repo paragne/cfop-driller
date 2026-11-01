@@ -2,7 +2,7 @@
 
 Date: 2026-10-22. Written by the owner. Source text for Case.hint (OLL and PLL) and the legend drawer (STATE task 6). Copy hints as written.
 
-Names are PDF names (docs/oll-mapping.md). "Anti-Nazi" and "Nazi" are keys from the owner's list only: they are oll-3 and oll-4, which keep the names "OLL 3" and "OLL 4" in the app (DECISIONS.md 2026-10-20). Sune, Anti-Sune and Pi/Bruno get no hint.
+OLL 1 to 20 and 28 to 57 come from docs/oll.csv (2026-11-01), the owner's final list: names, algs and formulas copied exactly. OLL 21 to 27 keep their earlier hints. Sune, Anti-Sune and Pi/Bruno get no hint.
 
 ## Hints
 
@@ -12,56 +12,56 @@ Names are PDF names (docs/oll-mapping.md). "Anti-Nazi" and "Nazi" are keys from 
 | Chameleon | `(fat sexy) (fat sledge)` |
 | Headlights | `R2 D (~Ne~) D' (~Ne~ ∧ last R')` |
 | Bowtie | `Chameleon* ∧ F' to front [*(fat sexy) (fat sledge)]` |
-| T | `F (sexy) F'` |
-| Key | `(sexy) (sledge)` |
-| Righty-Square | `Wide Anti-Sune = (Lightning*)⁻¹ [*Wide Sune]` |
-| Lefty-Square | `~Righty-Square*~ [*Wide Anti-Sune]` |
-| Arrow | `(fat sexy) M (insert)` |
-| H (oll-57) | `(sexy) M' (thick insert)` |
-| Lightning | `Wide Sune` |
-| Reverse Lightning | `~Lightning*~ [*Wide Sune]` |
-| Upstairs | `M (Sune) U M'` |
-| Downstairs | `M' (~Sune~) U' M` |
-| Big Lightning | `R' F (sexy) F' U R` |
-| Lefty Big Lightning | `\|\|Big Lightning*\|\| [*R' F (sexy) F' U R]` |
-| P | `f (sexy) f'` |
-| Inverse P | `\|\|P*\|\| [*f (sexy) f']` |
-| Couch | `(Big Lightning*)⁻¹ [*R' F (sexy) F' U R]` |
-| Anti-Couch | `S (thick Key*) [*(sexy) (sledge)]` |
-| Seein' Headlights | `R' U' (sledge) U R` |
-| City | `(sexy) B' (sledge) B` |
-| Mounted Fish | `F (anti-sexy) (Su[:3]) F'` |
-| Fish Salad | `(Ne) (sledge) (Ne)` |
-| Kite | `(sexy) R' F (sexy ∧ first R2) F'` |
-| Anti-Kite | `(Su) (sledge) (Ne)` |
-| Breakneck | `F 2(sexy) F'` |
-| Anti-Breakneck | `R' U' 2(sledge) U R` |
-| Anti-Frying Pan | `Wide Cross* [*(Su) (R U' R' U) (Ne)]` |
-| Frying Pan | `~Anti-Frying Pan*~ [*Wide (Su) (R U' R' U) (Ne)]` |
-| Front Squeezy | `r' U r2 U' r2 U' r2 U r'` |
-| Back Squeezy | `~Front Squeezy*~ [*r' U r2 U' r2 U' r2 U r']` |
-| Mario | `(Su) (anti-sexy) (sledge)` |
-| Wario | `~Mario*~ [*(Su) (anti-sexy) (sledge)]` |
-| Ant | `f 2(sexy) f'` |
-| Rice Cooker | `(Su) R U' y (R U' R') F'` |
-| Streetlights | `(r U r') 2(insert) (r U' r')` |
-| Highway | `(Ne) (~Sune~[:6]) F R F'` |
-| Squeegee | `(r U r') (sexy) (r U' r')` |
-| Anti-Squeegee | `~Squeegee*~ [*(r U r') (sexy) (r U' r')]` |
-| Gun | `F (insert ∧ last R2) F' R (insert)        also = (Kite)⁻¹` |
-| Anti-Gun | `(sledge[:3]) U (sledge[:3])⁻¹ (F U' F')` |
-| Poodle | `(Sune) (T*) [*F (sexy) F']` |
-| Anti-Poodle | `(Anti-Sune) (T*) [*F (sexy) F']` |
-| WTF | `r2 D' (r U r') D r2 (U' r' U' r)   alt: y (sexy) (R U' R') (F' U' F) (R U R')` |
-| Anti-WTF | `F U 2(Ne U') F'` |
-| Blank | `(Ne) (sledge) U2' (sledge)` |
-| Zamboni | `(T*) (P**) [*F (sexy) F'] [**f (sexy) f']` |
-| Slash | `(Su) (sledge) U2' (sledge)` |
-| X | `M U (sexy) M2 (thick insert)` |
-| Bunny | `M U (sexy) M' (sledge)` |
-| Crown | `(Lightning*) ~Lightning*~ [*Wide Sune]` |
-| Anti-Nazi (oll-3) | `(P*) U' (T**) [*f (sexy) f'] [**F (sexy) F']` |
-| Nazi (oll-4) | `(P*) U (T**) [*f (sexy) f'] [**F (sexy) F']` |
+| Blank (oll-1) | `Ne · sledge · U2' · sledge` |
+| Zamboni (oll-2) | `T · P` |
+| Anti-Dot P-T (oll-3) | `P · U' · T` |
+| Dot P-T (oll-4) | `P · U · T` |
+| Anti-Square (oll-5) | `~Wide Anti-Sune~` |
+| Square (oll-6) | `Wide Anti-Sune` |
+| Lightning (oll-7) | `Wide Sune` |
+| Anti-Lightning (oll-8) | `~Wide Sune~` |
+| Kite (oll-9) | `sexy · sledge[:3] · sexy · F'` |
+| Anti-Kite (oll-10) | `Su · sledge · Ne` |
+| Upstairs (oll-11) | `[M: Sune · U]` |
+| Downstairs (oll-12) | `~[M: Sune · U]~` |
+| Gun (oll-13) | `F · insert · R' F' R · insert` |
+| Anti-Gun (oll-14) | `[sledge[:3]: U] · F U' F'` |
+| Anti-Squeegee (oll-15) | `~(r U r') · sexy · (r U' r')~` |
+| Squeegee (oll-16) | `(r U r') · sexy · (r U' r')` |
+| Slash (oll-17) | `Su · sledge · U2' · sledge` |
+| Crown (oll-18) | `Wide Sune · ~Wide Sune~` |
+| Bunny (oll-19) | `M U · sexy · M' · sledge` |
+| X (oll-20) | `M U · sexy · M2 · thick insert` |
+| Arrow (oll-28) | `fat sexy · M · insert` |
+| WTF (oll-29) | `U' · M U · Key · M'` |
+| Anti-WTF (oll-30) | `[F: U · 2(Ne U')]` |
+| Couch (oll-31) | `R' U' · [F: insert] · R` |
+| Anti-Couch (oll-32) | `S · thick Key` |
+| Key (oll-33) | `sexy · sledge` |
+| City (oll-34) | `sexy · [B': sledge]` |
+| Fish Salad (oll-35) | `Ne · sledge · Ne` |
+| Wario (oll-36) | `~Su · dip · sledge~` |
+| Mounted Fish (oll-37) | `hedge · insert` |
+| Mario (oll-38) | `Su · dip · sledge` |
+| Anti-Big Lightning (oll-39) | `\|\|R' · T · U R\|\|` |
+| Big Lightning (oll-40) | `R' · T · U R` |
+| Poodle (oll-41) | `Sune · T` |
+| Anti-Poodle (oll-42) | `~Sune~ · T` |
+| Anti-P (oll-43) | `\|\|[f: sexy]\|\|` |
+| P (oll-44) | `[f: sexy]` |
+| T (oll-45) | `[F: sexy]` |
+| Seein' Headlights (oll-46) | `[R' U': sledge]` |
+| Anti-Breakneck (oll-47) | `[R' U': 2(sledge)]` |
+| Breakneck (oll-48) | `[F: 2(sexy)]` |
+| Squeezy (oll-49) | `r U' r2 U r2 U r2 U' r` |
+| Anti-Squeezy (oll-50) | `~r U' r2 U r2 U r2 U' r~` |
+| Ant (oll-51) | `[f: 2(sexy)]` |
+| Rice Cooker (oll-52) | `U · [R' U': 2(hedge)]` |
+| Anti-Frying Pan (oll-53) | `~Wide Cross~` |
+| Frying Pan (oll-54) | `Wide Cross` |
+| Highway (oll-55) | `Ne · ~Sune~ · sledge` |
+| Streetlights (oll-56) | `(r U r') · 2(insert) · (r U' r')` |
+| H (oll-57) | `sexy · M' · thick insert` |
 
 ## PLL hints
 

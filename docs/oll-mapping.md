@@ -2,6 +2,8 @@
 
 Date: 2026-10-20. Status: recommendations accepted 2026-10-20 (user confirms in-app per batch). Decision 2: OLL 29 and 30 keep their numbers. No data changed.
 
+Superseded 2026-11-01 for OLL 1 to 20 and 28 to 57: names and algs now come from docs/oll.csv. The table below is the 2026-10-20 mapping and no longer matches the data for those cases.
+
 Source: `references/OLL in one month.pdf` ("How to Learn OLL in One Month" by CubeHead, 7 pages). STATE.md named `learn-oll-cubehead.pdf`; that file does not exist, and this is the only file in `references/`.
 
 ## Method

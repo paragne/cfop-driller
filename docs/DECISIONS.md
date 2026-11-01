@@ -54,3 +54,8 @@ Format: date | decision | reason. Append only.
 2026-10-23 | Legend chip stays where it is | Owner approved the UI as is
 2026-10-23 | contact-sheet.html keeps shipping in production builds | Harmless, no network requests; three-d.html is a feature
 2026-10-23 | Em dash in the frozen fixture progress-v2.test.ts stays | Frozen fixture; the slop-check flag is accepted
+2026-11-01 | docs/oll.csv is the final OLL list: names, algs and hints for OLL 1 to 20 and 28 to 57 copied exactly; 21 to 27 unchanged | Owner's final list. Supersedes the 2026-10-20, 10-22 and 10-23 OLL naming entries for those cases
+2026-11-01 | No custom hotkeys | Six keys; a remap screen and conflict handling cost more than they give
+2026-11-01 | Notepad stores plain text with a small markup subset, rendered as DOM nodes | Raw HTML from import files is an XSS path on a public site
+2026-11-01 | No full-solve timer; per-case timing in Drill is candidate task 13 | The app drills cases, full-solve timers already exist
+2026-11-01 | Reference photos live in references/, not docs/ | docs/ is tracked and the repo is public
