@@ -1,0 +1,51 @@
+OLL #,Name,Algorithm,Formula
+1,Blank,R U2' R2 F R F' U2' R' F R F',Ne · sledge · U2' · sledge
+2,Zamboni,F R U R' U' F' f R U R' U' f',T · P
+3,Anti-Dot P-T,f R U R' U' f' U' F R U R' U' F',P · U' · T
+4,Dot P-T,f R U R' U' f' U F R U R' U' F',P · U · T
+5,Anti-Square,r' U2' R U R' U r,~Wide Anti-Sune~
+6,Square,r U2 R' U' R U' r',Wide Anti-Sune
+7,Lightning,r U R' U R U2' r',Wide Sune
+8,Anti-Lightning,r' U' R U' R' U2 r,~Wide Sune~
+9,Kite,R U R' U' R' F R2 U R' U' F',sexy · sledge[:3] · sexy · F'
+10,Anti-Kite,R U R' U R' F R F' R U2' R',Su · sledge · Ne
+11,Upstairs,M R U R' U R U2 R' U M',[M: Sune · U]
+12,Downstairs,M' R' U' R U' R' U2 R U' M,~[M: Sune · U]~
+13,Gun,F U R U' R2 F' R U R U' R',F · insert · R' F' R · insert
+14,Anti-Gun,R' F R U R' F' R F U' F',[sledge[:3]: U] · F U' F'
+15,Anti-Squeegee,r' U' r R' U' R U r' U r,~(r U r') · sexy · (r U' r')~
+16,Squeegee,r U r' R U R' U' r U' r',(r U r') · sexy · (r U' r')
+17,Slash,R U R' U R' F R F' U2' R' F R F',Su · sledge · U2' · sledge
+18,Crown,r U R' U R U2 r2 U' R U' R' U2 r,Wide Sune · ~Wide Sune~
+19,Bunny,M U R U R' U' M' R' F R F',M U · sexy · M' · sledge
+20,X,M U R U R' U' M2 U R U' r',M U · sexy · M2 · thick insert
+28,Arrow,r U R' U' M U R U' R',fat sexy · M · insert
+29,WTF,U' M U R U R' U' R' F R F' M',U' · M U · Key · M'
+30,Anti-WTF,F U R U2' R' U' R U2' R' U' F',[F: U · 2(Ne U')]
+31,Couch,R' U' F U R U' R' F' R,R' U' · [F: insert] · R
+32,Anti-Couch,S R U R' U' R' F R f',S · thick Key
+33,Key,R U R' U' R' F R F',sexy · sledge
+34,City,R U R' U' B' R' F R F' B,sexy · [B': sledge]
+35,Fish Salad,R U2' R2 F R F' R U2' R',Ne · sledge · Ne
+36,Wario,R' U' R U' R' U R U l U' R' U x,~Su · dip · sledge~
+37,Mounted Fish,F R' F' R U R U' R',hedge · insert
+38,Mario,R U R' U R U' R' U' R' F R F',Su · dip · sledge
+39,Anti-Big Lightning,L F' L' U' L U F U' L',||R' · T · U R||
+40,Big Lightning,R' F R U R' U' F' U R,R' · T · U R
+41,Poodle,R U R' U R U2' R' F R U R' U' F',Sune · T
+42,Anti-Poodle,R' U' R U' R' U2 R F R U R' U' F',~Sune~ · T
+43,Anti-P,f' L' U' L U f,||[f: sexy]||
+44,P,f R U R' U' f',[f: sexy]
+45,T,F R U R' U' F',[F: sexy]
+46,Seein' Headlights,R' U' R' F R F' U R,[R' U': sledge]
+47,Anti-Breakneck,R' U' R' F R F' R' F R F' U R,[R' U': 2(sledge)]
+48,Breakneck,F R U R' U' R U R' U' F',[F: 2(sexy)]
+49,Squeezy,r U' r2 U r2 U r2 U' r,r U' r2 U r2 U r2 U' r
+50,Anti-Squeezy,r' U r2 U' r2 U' r2 U r',~r U' r2 U r2 U r2 U' r~
+51,Ant,f R U R' U' R U R' U' f',[f: 2(sexy)]
+52,Rice Cooker,U R' U' F R' F' R F R' F' R U R,U · [R' U': 2(hedge)]
+53,Anti-Frying Pan,r' U' R U' R' U R U' R' U2 r,~Wide Cross~
+54,Frying Pan,r U R' U R U' R' U R U2' r',Wide Cross
+55,Highway,R U2' R2 U' R U' R' U2 F R F',Ne · ~Sune~ · sledge
+56,Streetlights,r U r' U R U' R' U R U' R' r U' r',(r U r') · 2(insert) · (r U' r')
+57,H,R U R' U' M' U R U' r',sexy · M' · thick insert

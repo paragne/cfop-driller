@@ -84,7 +84,7 @@ describe("regrip", () => {
   });
 
   // Confirms the invariant regrip promises for every real case, not just
-  // oll-29: whatever it returns, applying it truly restores home centers.
+  // f2l-adv-edge-up-2: whatever it returns, applying it truly restores home centers.
   it.each(ALL_CASES.filter((c) => c.group !== "F2L"))(
     "$id: regripping after algs[0] from solved leaves the centers home",
     (c) => {
@@ -94,19 +94,19 @@ describe("regrip", () => {
     },
   );
 
-  it("needs a y' for oll-29 and nothing for a case that does not rotate", () => {
-    expect(regrip(applyMoves(SOLVED, parse(byId("oll-29").algs[0].moves)))).toEqual(["y'"]);
+  it("needs a y' for f2l-adv-edge-up-2 and nothing for a case that does not rotate", () => {
+    expect(regrip(applyMoves(SOLVED, parse(byId("f2l-adv-edge-up-2").algs[0].moves)))).toEqual(["y'"]);
     expect(regrip(applyMoves(SOLVED, parse(byId("oll-27").algs[0].moves)))).toEqual([]);
   });
 });
 
-describe("oll-29 leaves a displaced grip", () => {
-  const oll29 = byId("oll-29");
+describe("f2l-adv-edge-up-2 leaves a displaced grip", () => {
+  const rotating = byId("f2l-adv-edge-up-2");
   const next = byId("pll-h");
   const mk = (over: Partial<Verify> = {}): Verify => ({
-    pool: [oll29, next],
+    pool: [rotating, next],
     bag: [next],
-    current: oll29,
+    current: rotating,
     cube: SOLVED,
     auf: "",
     chosen: 0,
