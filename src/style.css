@@ -57,6 +57,9 @@ body {
   background: var(--panel);
   font-size: 0.875rem;
 }
+.notice:not([hidden]) { display: flex; align-items: center; gap: 0.5rem; }
+.notice > span { flex: 1; }
+.notice-close { min-width: 2.25rem; min-height: 2.25rem; padding: 0; border: 0; background: none; font-size: 1.25rem; line-height: 1; }
 
 .card, .summary, .home {
   flex: 1;

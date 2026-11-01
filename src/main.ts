@@ -129,7 +129,7 @@ const menu = createMenu({
     const wiped = wipe();
     progress = defaultProgress();
     menu.close();
-    status.show(wiped ? "Data wiped from this browser." : "Could not wipe this browser's storage.");
+    status.notify(wiped ? "Data wiped from this browser." : "Could not wipe this browser's storage.");
     render();
   },
   onLoadHints: () => {
@@ -137,7 +137,7 @@ const menu = createMenu({
     commit(next);
     return added;
   },
-  notify: (message) => status.show(message),
+  notify: (message) => status.notify(message),
   onOpenChange: (open) => topbar.setMenuOpen(open),
   trigger: topbar.menuButton,
 });
@@ -182,7 +182,7 @@ function switchSet(set: CaseSet): void {
   commit(toggleSet(progress, mode, set));
 }
 
-const render = (): void => renderApp({ topbar, menu, help, home, intro, cardMenu, flashcard, verify, cross, summary, gallery }, progress, screen);
+const render = (): void => renderApp({ topbar, menu, help, home, intro, cardMenu, flashcard, verify, cross, summary, gallery, status }, progress, screen);
 
 function handle(action: Action): void {
   const next = press(screen, action, context());

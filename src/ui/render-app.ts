@@ -14,6 +14,7 @@ import type { createHelp } from "./help.ts";
 import type { createHome } from "./home.ts";
 import type { createIntro } from "./intro.ts";
 import type { createMenu } from "./menu.ts";
+import type { createStatus } from "./status.ts";
 import type { createCardMenu } from "./card-menu.ts";
 import type { createSummary } from "./summary.ts";
 import { webgl2Available } from "./three-d/webgl-support.ts";
@@ -32,12 +33,13 @@ type Parts = {
   cross: ReturnType<typeof createCross>;
   summary: ReturnType<typeof createSummary>;
   gallery: ReturnType<typeof createGallery>;
+  status: ReturnType<typeof createStatus>;
 };
 
 // Brings every part of the page in line with the state: which screen shows,
 // and what each part on it says.
 export function renderApp(
-  { topbar, menu, help, home, intro, cardMenu, flashcard, verify, cross, summary, gallery }: Parts,
+  { topbar, menu, help, home, intro, cardMenu, flashcard, verify, cross, summary, gallery, status }: Parts,
   progress: Progress,
   screen: Screen,
 ): void {
@@ -49,9 +51,12 @@ export function renderApp(
   const onGrid = browsing !== null && browsing.open === null;
   const carding = !onHome && !onGrid && introFor === null;
   topbar.setTools(onHome || carding, onHome);
+  // Menu notices only come from home, so leaving home is the page change
+  // that ends them.
   if (!onHome) {
     menu.close();
     help.close();
+    status.dismissNotice();
   }
   if (!carding) cardMenu.close();
   gallery.render(browsing && gallerySections(ALL_CASES, progress.prefs.sets.gallery), browsing?.open ?? null, progress);
