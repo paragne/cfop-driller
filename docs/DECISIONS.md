@@ -61,3 +61,6 @@ Format: date | decision | reason. Append only.
 2026-11-01 | Reference photos live in references/, not docs/ | docs/ is tracked and the repo is public
 2026-11-01 | Status banner has two kinds: show() stays until closed or a save works (save failures), notify() closes after 10 s or on leaving home (menu notices) | A save failure must stay visible; menu feedback is only about what just happened
 2026-11-01 | Card menu 2D/3D is a radio pair at the bottom; pressing the active one does nothing; the whole section hides without WebGL2 | Two views of one card, not an on/off aid; a lone 2D button with no 3D would be noise
+2026-11-02 | Undo lives in src/lib/undo.ts as act(), a wrapper around press(); press() throws on "undo" | Keeps the screen state machine free of history; history is a pure value main.ts threads through
+2026-11-02 | Undo restores the screen plus cards, drillStats and verifyStats only, 20 steps deep, back to the card as first shown | Rolls back grades and times without taking back notes, stars or prefs changed since
+2026-11-02 | One Undo button in the topbar, not one per card screen | One control for four modes, next to the other card tools
