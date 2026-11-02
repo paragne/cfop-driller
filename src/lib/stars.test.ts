@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALL_CASES } from "../data/algorithms.ts";
-import { setStar } from "./progress-edit.ts";
+import { setStar, toggleStar } from "./progress-edit.ts";
 import { defaultProgress } from "./progress.ts";
 import { starredAlg } from "./stars.ts";
 
@@ -37,5 +37,17 @@ describe("setStar", () => {
     const before = defaultProgress();
     setStar(before, multi.id, 1);
     expect(before.stars).toEqual({});
+  });
+});
+
+describe("toggleStar", () => {
+  it("stars an alternate, and starring it again goes back to the primary", () => {
+    const starred = toggleStar(defaultProgress(), multi, 2);
+    expect(starred.stars).toEqual({ [multi.id]: 2 });
+    expect(toggleStar(starred, multi, 2).stars).toEqual({});
+  });
+
+  it("moves the star to another alternate", () => {
+    expect(toggleStar(setStar(defaultProgress(), multi.id, 2), multi, 1).stars).toEqual({ [multi.id]: 1 });
   });
 });

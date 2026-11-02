@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ALL_CASES } from "../data/algorithms.ts";
 import { prefixed } from "./auf.ts";
 import { parse } from "./notation.ts";
-import { caseView, playView } from "./play.ts";
+import { caseView, playView, shownCase } from "./play.ts";
 import type { Progress } from "./progress.ts";
 import { chooseAlt, press, start, verifyView } from "./screen.ts";
 import type { Action, Context, Screen } from "./screen.ts";
@@ -79,6 +79,17 @@ describe("the case picture", () => {
     expect(caseView(screen)).not.toBeNull();
     screen = after(screen, p, "reveal");
     expect(caseView(screen)?.key).toBe(playView(screen)?.key);
+  });
+});
+
+describe("shownCase", () => {
+  it("is the case on a card", () => {
+    const screen = start("learn", ctx(progress({ mode: "learn" })));
+    expect(shownCase(screen)).toBe(caseView(screen)?.c);
+  });
+
+  it("throws with no case on screen", () => {
+    expect(() => shownCase({ kind: "home" })).toThrow();
   });
 });
 

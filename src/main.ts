@@ -2,17 +2,16 @@ import "./style.css";
 import { ALL_CASES } from "./data/algorithms.ts";
 import type { CaseSet } from "./data/algorithms.ts";
 import { closeCase, openCase } from "./lib/gallery.ts";
-import { caseView } from "./lib/play.ts";
+import { shownCase } from "./lib/play.ts";
 import type { Aesthetic } from "./lib/aesthetic.ts";
 import { SHIPPED_MODES } from "./lib/prefs.ts";
 import type { Mode } from "./lib/prefs.ts";
 import { defaultProgress } from "./lib/progress.ts";
 import type { Progress } from "./lib/progress.ts";
-import { loadHints, setAesthetic, setGuided, setMode, setNote, setNumberPref, setPref, setStar, toggleSet } from "./lib/progress-edit.ts";
+import { loadHints, setAesthetic, setGuided, setMode, setNote, setNumberPref, setPref, toggleSet, toggleStar } from "./lib/progress-edit.ts";
 import { chooseAlt, chooseCross, press, start } from "./lib/screen.ts";
 import type { Action, Screen } from "./lib/screen.ts";
 import { offeredSets } from "./lib/selection.ts";
-import { starredAlg } from "./lib/stars.ts";
 import { exportJson, importJson, load, save, wipe } from "./lib/storage.ts";
 import { createCardMenu } from "./ui/card-menu.ts";
 import { createCross } from "./ui/cross.ts";
@@ -53,17 +52,8 @@ const topbar = createTopbar({
   onNotes: () => (screen.kind === "verify" ? verify.editNote() : flashcard.editNote()),
   onBack: () => show(closeCase(screen)),
 });
-// Starring the starred alg again clears it, back to the primary.
-function star(algIndex: number): void {
-  const view = caseView(screen);
-  if (view === null) throw new Error("alg starred with no case on screen");
-  commit(setStar(progress, view.c.id, starredAlg(view.c, progress.stars) === algIndex ? 0 : algIndex));
-}
-function note(text: string): void {
-  const view = caseView(screen);
-  if (view === null) throw new Error("note edited with no case on screen");
-  persist(setNote(progress, view.c.id, text));
-}
+const star = (algIndex: number): void => commit(toggleStar(progress, shownCase(screen), algIndex));
+const note = (text: string): void => persist(setNote(progress, shownCase(screen).id, text));
 
 const play = {
   onStar: star,

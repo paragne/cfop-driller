@@ -2,6 +2,7 @@ import type { Case, CaseSet } from "../data/algorithms.ts";
 import type { Aesthetic } from "./aesthetic.ts";
 import type { Mode, SetMode } from "./prefs.ts";
 import type { Progress } from "./progress.ts";
+import { starredAlg } from "./stars.ts";
 import { recordMatch, recordTime } from "./timed-stats.ts";
 
 // An empty note is deleted rather than stored, matching what parsing does with
@@ -33,6 +34,11 @@ export function setStar(progress: Progress, id: string, algIndex: number): Progr
   if (algIndex === 0) delete stars[id];
   else stars[id] = algIndex;
   return { ...progress, stars };
+}
+
+// Starring the starred alg again clears it, back to the primary.
+export function toggleStar(progress: Progress, c: Case, algIndex: number): Progress {
+  return setStar(progress, c.id, starredAlg(c, progress.stars) === algIndex ? 0 : algIndex);
 }
 
 export function setPref(

@@ -41,6 +41,13 @@ export function caseView(screen: Screen): CaseView | null {
   return card === null ? null : caseOf(card.c, card.auf);
 }
 
+// A star or a note with no case up is a wiring bug, not a state to handle.
+export function shownCase(screen: Screen): Case {
+  const view = caseView(screen);
+  if (view === null) throw new Error("case edited with no case on screen");
+  return view.c;
+}
+
 const playOf = (c: Case, auf: Auf, alg: number): PlayView => ({
   ...caseOf(c, auf),
   alg,
