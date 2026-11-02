@@ -34,7 +34,8 @@ export type Screen =
   // A scramble and its solutions. Nothing in it is graded, scheduled or stored.
   | { kind: "cross"; round: CrossRound };
 
-export type Action = "reveal" | "dontKnow" | "know" | "next" | "toggleNames";
+// "undo" is handled by undo.ts, around press: it is history, not a screen.
+export type Action = "reveal" | "dontKnow" | "know" | "next" | "toggleNames" | "undo";
 
 export type Context = {
   progress: Progress;
@@ -79,6 +80,7 @@ export function press(
   action: Action,
   ctx: Context,
 ): { screen: Screen; progress: Progress } {
+  if (action === "undo") throw new Error("undo pressed past undo.ts");
   const { progress, random } = ctx;
   const unchanged = { screen, progress };
   if (screen.kind === "home") {

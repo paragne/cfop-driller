@@ -9,10 +9,11 @@ import type { Mode } from "./lib/prefs.ts";
 import { defaultProgress } from "./lib/progress.ts";
 import type { Progress } from "./lib/progress.ts";
 import { loadHints, setAesthetic, setGuided, setMode, setNote, setNumberPref, setPref, toggleSet, toggleStar } from "./lib/progress-edit.ts";
-import { chooseAlt, chooseCross, press, start } from "./lib/screen.ts";
+import { chooseAlt, chooseCross, start } from "./lib/screen.ts";
 import type { Action, Screen } from "./lib/screen.ts";
 import { offeredSets } from "./lib/selection.ts";
 import { exportJson, importJson, load, save, wipe } from "./lib/storage.ts";
+import { act, canUndo, NO_HISTORY } from "./lib/undo.ts";
 import { createCardMenu } from "./ui/card-menu.ts";
 import { createCross } from "./ui/cross.ts";
 import { createFlashcard } from "./ui/flashcard.ts";
@@ -36,6 +37,7 @@ const SET_ASIDE = "Saved progress could not be read and was set aside. Starting 
 const loaded = load(ALL_CASES);
 let progress = loaded.progress;
 let screen: Screen = { kind: "home" };
+let history = NO_HISTORY;
 const touchPrimary = isTouchPrimary();
 
 const status = createStatus();
@@ -51,6 +53,7 @@ const topbar = createTopbar({
   },
   onNotes: () => (screen.kind === "verify" ? verify.editNote() : flashcard.editNote()),
   onBack: () => show(closeCase(screen)),
+  onUndo: () => handle("undo"),
 });
 const star = (algIndex: number): void => commit(toggleStar(progress, shownCase(screen), algIndex));
 const note = (text: string): void => persist(setNote(progress, shownCase(screen).id, text));
@@ -160,10 +163,12 @@ function show(next: Screen): void {
 }
 
 function goHome(): void {
+  history = NO_HISTORY;
   show({ kind: "home" });
 }
 
 function startMode(mode: Mode): void {
+  history = NO_HISTORY;
   show(start(mode, context()));
 }
 
@@ -173,11 +178,12 @@ function switchSet(set: CaseSet): void {
   commit(toggleSet(progress, mode, set));
 }
 
-const render = (): void => renderApp({ topbar, menu, help, home, intro, cardMenu, flashcard, verify, cross, summary, gallery, status }, progress, screen);
+const render = (): void => renderApp({ topbar, menu, help, home, intro, cardMenu, flashcard, verify, cross, summary, gallery, status }, progress, screen, canUndo(history));
 
 function handle(action: Action): void {
-  const next = press(screen, action, context());
+  const next = act(screen, history, action, context());
   screen = next.screen;
+  history = next.history;
   if (next.progress !== progress) persist(next.progress);
   render();
 }

@@ -42,6 +42,7 @@ export function renderApp(
   { topbar, menu, help, home, intro, cardMenu, flashcard, verify, cross, summary, gallery, status }: Parts,
   progress: Progress,
   screen: Screen,
+  undoable: boolean,
 ): void {
   const onHome = screen.kind === "home";
   const introFor = introMode(screen);
@@ -61,6 +62,7 @@ export function renderApp(
   if (!carding) cardMenu.close();
   gallery.render(browsing && gallerySections(ALL_CASES, progress.prefs.sets.gallery), browsing?.open ?? null, progress);
   topbar.setBack(browsing !== null && !onGrid);
+  topbar.setUndo(screen.kind === "learn" || screen.kind === "drill" || screen.kind === "verify" || screen.kind === "cross", undoable);
   if (onHome) {
     home.render({
       mode: progress.prefs.mode,

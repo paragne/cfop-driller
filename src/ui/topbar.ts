@@ -1,6 +1,6 @@
 import logoMark from "../assets/logo-mark.svg";
 import { el } from "./dom.ts";
-import { BACK_ICON, HELP_ICON, MENU_ICON, NOTE_EDIT_ICON } from "./icons.ts";
+import { BACK_ICON, HELP_ICON, MENU_ICON, NOTE_EDIT_ICON, UNDO_ICON } from "./icons.ts";
 
 type Handlers = {
   onHome: () => void;
@@ -8,6 +8,7 @@ type Handlers = {
   onHelp: () => void;
   onNotes: () => void;
   onBack: () => void;
+  onUndo: () => void;
 };
 
 function iconButton(className: string, label: string, markup: string, onClick: () => void) {
@@ -21,7 +22,7 @@ function iconButton(className: string, label: string, markup: string, onClick: (
   return node;
 }
 
-export function createTopbar({ onHome, onMenu, onHelp, onNotes, onBack }: Handlers) {
+export function createTopbar({ onHome, onMenu, onHelp, onNotes, onBack, onUndo }: Handlers) {
   const home = iconButton("logo", "CFOP Driller, home", `<img src="${logoMark}" alt="" />`, onHome);
   const back = iconButton("icon", "Back", BACK_ICON, onBack);
   back.hidden = true;
@@ -31,12 +32,14 @@ export function createTopbar({ onHome, onMenu, onHelp, onNotes, onBack }: Handle
   help.setAttribute("aria-expanded", "false");
   const notes = iconButton("icon", "Edit hint", NOTE_EDIT_ICON, onNotes);
   notes.hidden = true;
+  const undo = iconButton("icon", "Undo", UNDO_ICON, onUndo);
+  undo.hidden = true;
 
   // Empty, the left cell would let the logo drift off center.
   const left = el("div", "topbar-left");
   left.append(back, menu);
   const tools = el("div", "tools");
-  tools.append(notes, help);
+  tools.append(undo, notes, help);
   const element = el("header", "topbar");
   element.append(left, home, tools);
 
@@ -63,6 +66,11 @@ export function createTopbar({ onHome, onMenu, onHelp, onNotes, onBack }: Handle
     // Only a Learn or Drill card has a note to write.
     setNotesAvailable(available: boolean): void {
       notes.hidden = !available;
+    },
+    // Shown wherever a step can be taken back, disabled until one has been.
+    setUndo(shown: boolean, available: boolean): void {
+      undo.hidden = !shown;
+      undo.disabled = !available;
     },
   };
 }

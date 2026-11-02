@@ -14,6 +14,7 @@ describe("actionForKey", () => {
     ["2", "know"],
     ["n", "toggleNames"],
     ["N", "toggleNames"],
+    ["u", "undo"],
   ])("maps %j to %s", (key, action) => {
     expect(press(key)).toBe(action);
   });

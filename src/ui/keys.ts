@@ -22,6 +22,7 @@ const BINDINGS = new Map<string, Action>([
   ["1", "dontKnow"],
   ["2", "know"],
   ["n", "toggleNames"],
+  ["u", "undo"],
 ]);
 
 // Numpad 0 is reveal/begin/check/reset, numpad . is the correct/confirm
