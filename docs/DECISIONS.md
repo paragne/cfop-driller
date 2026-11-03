@@ -68,3 +68,7 @@ Format: date | decision | reason. Append only.
 2026-11-03 | Every set mode draws its cases through selection.ts modeCases; canStart enforces MIN_CASES (Learn and Gallery 1, Drill and Verify 2), and start() falls back to home below it | One place applies Favorites only, and a Restart after an unfavorite cannot hit Drill's or Verify's two-case throw
 2026-11-03 | The f key is not an Action and never passes through press() or undo | A favorite edits progress, not the screen, like an alg star
 2026-11-03 | Merge import unions favorites | Nothing records an unfavorite, so there is no history to prefer one side by
+2026-11-03 | h is an Action (toggleHints) handled in press() beside toggleNames; revealing a card shows its hint as it does its name | A display pref like names, so it follows the same path and the card menu stays in sync
+2026-11-03 | Favorites are called bookmarks in the UI only; code identifiers and the progress.favorites save key keep the old name; the key is b | Renaming the save key would need a migration for every existing save and export
+2026-11-03 | n always toggles names; Enter is Next while a Next button is on screen and yields only to a :focus-visible control | n meant two things in Drill, and a mouse-clicked button kept focus and took Enter away from Next
+2026-11-03 | Space stays Reveal/Hide and is not also Next | Space as Next would take Hide away from the keyboard in Drill

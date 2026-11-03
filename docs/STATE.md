@@ -1,12 +1,13 @@
 # State
 
-Updated: 2026-11-03 (favorites)
+Updated: 2026-11-03 (hint key, bookmarks, Enter for Next)
 
 ## Current task
 Task 6 (custom sets). Not started. Likely bigger than one session: split it in this file before writing code.
 
 ## Tasks (owner request 2026-11-01, one per session, in order)
 1-5. Done, owner confirmed in browser (see Done).
+5b. Hint key, bookmarks, Enter for Next (owner request 2026-11-03). Code done, awaiting owner check in browser.
 6. Custom sets: gallery-style chooser (tap to select, Google Photos style). Whole groups, sub-groups, or single cases.
 7. Notepad replaces the legend: notepad icon, blank by default, plain text with **bold**, *italic*, newlines, rendered as DOM nodes. "Load My Hints" becomes "Load my Config" (tooltip "load the app creator's config"); the config fills hints and the notepad. Owner notepad text is the current legend unless the owner says otherwise.
 8. User edits, part 1: case names and category names. Saved per case, included in export.
@@ -18,13 +19,14 @@ Task 6 (custom sets). Not started. Likely bigger than one session: split it in t
 
 ## Done
 - Setup through cleanup (2026-10-15 to 10-23), Squeegee and Stairs swaps (10-25). Owner confirmed.
-- OLL from docs/oll.csv (11-01), ecda31c, faae405. Status banner (11-01), 049b57b. Card menu 2D/3D (11-01), cb099c5. Undo (11-02), 200c7ff, 6d06f74. All owner confirmed.
-- Favorites (2026-11-03), 4487d58 (data, filter) and 72e3c5d (UI). progress.favorites (case ids), prefs.favoritesOnly per set mode, modeCases/canStart/MIN_CASES in selection.ts. Heart right of the name in Learn, Drill, gallery card and Verify; f toggles it; home "Favorites only (N)" toggle with a reason line when Start is off. Owner confirmed in browser. npm run check exit 0, 7615 tests.
+- OLL, status banner, card menu 2D/3D (11-01), undo (11-02), favorites (11-03, 4487d58, 72e3c5d). All owner confirmed.
+- 5b (2026-11-03), not yet owner confirmed. 17c4553: h toggles prefs.showNotes; Reveal shows the hint (showNotes || revealed, like names). 448c3cd: favorites are "bookmarks" in UI copy only, MDI bookmark icon (outline off, filled on), key b. dd12e28: h label on the Hints toggle; home "Bookmarked only" is an icon toggle, count in its tooltip. 45fe4bf: n always toggles names, Enter is Next in Drill and Cross, Next label "enter / num.". d6f0d06: Enter yields only to a :focus-visible control. npm run check exit 0, 7620 tests.
 
 ## Next (owner)
+- Check 5b in the browser (see last session's handoff list).
 - README. Owner writes it. Credit CubeHead.
 - Push main to origin. Pushing deploys production.
-- Project notes Accessibility line does not list the f key yet (owner's file).
+- Project notes Accessibility line: add h (hints) and b (bookmark). n and Enter now match it.
 
 ## Open decisions
 None.
@@ -34,21 +36,22 @@ None.
 
 ## Known issues
 - main.ts is at 199 lines and progress.ts at 200 (limit 200). Move wiring or parsing out before adding to either.
+- Code identifiers and the progress.favorites save key still say favorite; only UI copy says bookmark. Same split as note/hint.
+- The :focus-visible Enter rule has no unit test (needs real browser focus). Verified by hand only.
+- A gallery card, and Drill with auto-reveal, always show the hint, since both count as revealed.
 - Undo history is in memory only; a reload, going home, Restart or import clears it.
 - chooseAlt and chooseCross do not update undo's mark, so undoing past them drops the alternate picked.
 - Disabled topbar Undo may still change its border on hover (.topbar button:hover).
 - "Could not wipe this browser's storage." is a notice, so it closes after 10 s like the other Clear feedback.
 - A successful save still clears any banner (persist calls status.show(null)).
-- Gallery tooltip does not appear on touch devices by design.
-- Gallery tiles do not mark favorites; only the open card's heart does.
-- Merge import takes the union of favorites, so an import can bring back one removed locally.
+- Gallery tooltip does not appear on touch devices by design. Gallery tiles do not mark bookmarks.
+- Merge import takes the union of bookmarks, so an import can bring back one removed locally.
 - Save files from before per-mode sets migrate with empty Drill, Verify and Gallery sets.
 - Owner's existing notes keep the old hint text until cleared and reloaded. This includes the oll.csv formulas.
 - No OLL or PLL alg rotates the cube any more, so Verify's regrip runs only in tests until task 9 allows user algs.
 - docs/oll-mapping.md table is out of date for OLL 1-20 and 28-57 (note at the top says so).
-- Code identifiers still say note/notes. Only UI copy says hint.
 - run-cfop-driller driver.mjs fails on this devbox (vite reachability check), so no screenshots.
-- impeccable detect: no primary findings, 11 advisory (font sizes off the DESIGN.md ramp; .favorite 1.25rem matches .alg-star).
+- impeccable detect: no primary findings, 10 advisory (font sizes off the DESIGN.md ramp).
 - Tests that start Cross need a seeded random; a constant random never finishes the scramble and hangs vitest.
 - Install with npm ci only.
 - references/ is gitignored. It exists on this devbox and holds the two 3D reference photos.
