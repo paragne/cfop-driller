@@ -867,14 +867,14 @@ export const OLL_CASES: Case[] = [
     "Hook Shapes",
     "Squeezy",
     a("r U' r2 U r2 U r2 U' r", "r U' r2 U r2 U r2 U' r"),
-    "r U' r2 U r2 U r2 U' r",
+    "(r U' r2) · (U r2 U) · (r2 U' r)",
   ),
   oll(
     "oll-50",
     "Hook Shapes",
     "Anti-Squeezy",
     a("r' U r2 U' r2 U' r2 U r'", "r' U r2 U' r2 U' r2 U r'"),
-    "~r U' r2 U r2 U r2 U' r~",
+    "~(r U' r2) · (U r2 U) · (r2 U' r)~",
   ),
 
   // --- Line Shapes (4) ----------------------------------------------------
@@ -937,7 +937,7 @@ export const OLL_CASES: Case[] = [
     "Awkward Shapes",
     "WTF",
     a("M U R U R' U' R' F R F' M'", "M U R U R' U' R' F R F' M'"),
-    "M U · Key · M'",
+    "[M: U · Key]",
   ),
   oll(
     "oll-30",

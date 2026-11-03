@@ -20,7 +20,7 @@ OLL #,Name,Algorithm,Formula
 19,Bunny,M U R U R' U' M' R' F R F',M U · sexy · M' · sledge
 20,X,M U R U R' U' M2 U R U' r',M U · sexy · M2 · thick insert
 28,Arrow,r U R' U' M U R U' R',fat sexy · M · insert
-29,WTF,M U R U R' U' R' F R F' M',M U · Key · M'
+29,WTF,M U R U R' U' R' F R F' M',[M: U · Key]
 30,Anti-WTF,F U R U2' R' U' R U2' R' U' F',[F: U · 2(Ne U')]
 31,Couch,R' U' F U R U' R' F' R,R' U' · [F: insert] · R
 32,Anti-Couch,S R U R' U' R' F R f',S · thick Key
@@ -40,8 +40,8 @@ OLL #,Name,Algorithm,Formula
 46,Seein' Headlights,R' U' R' F R F' U R,[R' U': sledge]
 47,Anti-Breakneck,R' U' R' F R F' R' F R F' U R,[R' U': 2(sledge)]
 48,Breakneck,F R U R' U' R U R' U' F',[F: 2(sexy)]
-49,Squeezy,r U' r2 U r2 U r2 U' r,r U' r2 U r2 U r2 U' r
-50,Anti-Squeezy,r' U r2 U' r2 U' r2 U r',~r U' r2 U r2 U r2 U' r~
+49,Squeezy,r U' r2 U r2 U r2 U' r,(r U' r2) · (U r2 U) · (r2 U' r)
+50,Anti-Squeezy,r' U r2 U' r2 U' r2 U r',~(r U' r2) · (U r2 U) · (r2 U' r)~
 51,Ant,f R U R' U' R U R' U' f',[f: 2(sexy)]
 52,Rice Cooker,R' U' F R' F' R F R' F' R U R,[R' U': 2(hedge)]
 53,Anti-Frying Pan,r' U' R U' R' U R U' R' U2 r,~Wide Cross~
