@@ -1,7 +1,7 @@
 import type { Case } from "../data/algorithms.ts";
 import type { Progress } from "./progress.ts";
 import { buildQueue } from "./queue.ts";
-import { inReadingOrder } from "./selection.ts";
+import { modeCases } from "./selection.ts";
 import { orderer } from "./shuffle.ts";
 import { grade, recount } from "./srs.ts";
 import type { Card } from "./srs.ts";
@@ -31,7 +31,7 @@ export function startSession(
   now: number,
   random: () => number,
 ): Session {
-  const selected = inReadingOrder(cases, progress.prefs.sets.learn);
+  const selected = modeCases(cases, progress, "learn");
   const queue = buildQueue(selected, progress.cards, now, SESSION_LENGTH, orderer(progress.prefs.shuffle, random));
   return {
     queue,

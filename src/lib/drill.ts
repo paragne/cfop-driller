@@ -1,7 +1,7 @@
 import type { Case } from "../data/algorithms.ts";
 import { draw } from "./bag.ts";
 import type { Progress } from "./progress.ts";
-import { inReadingOrder } from "./selection.ts";
+import { modeCases } from "./selection.ts";
 import { orderer } from "./shuffle.ts";
 
 export type Drill = {
@@ -17,8 +17,8 @@ export function startDrill(
   progress: Progress,
   random: () => number,
 ): Drill {
-  const pool = inReadingOrder(cases, progress.prefs.sets.drill);
-  // Every set holds several cases, so this is a programmer error. One case
+  const pool = modeCases(cases, progress, "drill");
+  // start and canStart refuse fewer, so this is a programmer error. One case
   // could not honor "no immediate repeat".
   if (pool.length < 2) throw new Error("drill needs at least two cases");
   const [current, ...bag] = orderer(progress.prefs.shuffle, random)(pool);

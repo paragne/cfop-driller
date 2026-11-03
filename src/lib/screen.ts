@@ -9,6 +9,7 @@ import type { Mode } from "./prefs.ts";
 import type { Progress } from "./progress.ts";
 import { pressVerify } from "./press-verify.ts";
 import { recordDrillTime, setPref } from "./progress-edit.ts";
+import { canStart } from "./selection.ts";
 import { answer, current, startSession, toggleReveal } from "./session.ts";
 import type { Session } from "./session.ts";
 import { begin, choose as chooseAlg, startVerify } from "./verify.ts";
@@ -59,8 +60,10 @@ const aufFor = (c: Case | null, { progress, random }: Context): Auf =>
 
 export function start(mode: Mode, ctx: Context): Screen {
   const { progress, cases, now, random } = ctx;
-  if (mode === "gallery") return { kind: "gallery", open: null };
   if (mode === "cross") return { kind: "cross", round: startCross(random) };
+  // A Restart or an import can follow an unfavorite that left too few cases.
+  if (!canStart(cases, progress, mode)) return { kind: "home" };
+  if (mode === "gallery") return { kind: "gallery", open: null };
   if (mode === "learn") {
     const session = startSession(cases, progress, now, random);
     return { kind: "learn", session, auf: aufFor(current(session), ctx) };
@@ -88,7 +91,7 @@ export function press(
     if (action !== "reveal") return unchanged;
     // Cross draws no cases, so there is no selection to be empty.
     if (mode === "cross") return { screen: start(mode, ctx), progress };
-    if (progress.prefs.sets[mode].length === 0) return unchanged;
+    if (!canStart(ctx.cases, progress, mode)) return unchanged;
     if (mode === "gallery") return { screen: start(mode, ctx), progress };
     if (mode === "verify") {
       const verify = startVerify(ctx.cases, progress, random);

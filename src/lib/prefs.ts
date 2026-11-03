@@ -20,6 +20,8 @@ export type Prefs = {
   shuffle: boolean;
   mode: Mode;
   sets: Record<SetMode, CaseSet[]>;
+  // Narrows each mode's chosen sets to the favorited cases in them.
+  favoritesOnly: Record<SetMode, boolean>;
   threeD: boolean;
   speed: number;
   zoom: number;
@@ -67,6 +69,7 @@ export function defaultPrefs(): Prefs {
       verify: [],
       gallery: [],
     },
+    favoritesOnly: { learn: false, drill: false, verify: false, gallery: false },
   };
 }
 
@@ -88,6 +91,17 @@ function readSets(value: unknown, defaults: Prefs["sets"]): Prefs["sets"] {
   const verify = list("verify");
   if (verify.some((set) => SET_GROUP[set] === "F2L")) reject("prefs.sets.verify must not include an F2L set");
   return { learn: list("learn"), drill: list("drill"), verify, gallery: list("gallery") };
+}
+
+function readFavoritesOnly(value: unknown, defaults: Prefs["favoritesOnly"]): Prefs["favoritesOnly"] {
+  if (value === undefined) return defaults;
+  if (!isRecord(value)) return reject("prefs.favoritesOnly must be an object");
+  const flag = (mode: SetMode): boolean => {
+    const on = value[mode];
+    if (on === undefined) return defaults[mode];
+    return typeof on === "boolean" ? on : reject(`prefs.favoritesOnly.${mode} must be true or false`);
+  };
+  return { learn: flag("learn"), drill: flag("drill"), verify: flag("verify"), gallery: flag("gallery") };
 }
 
 function readMode(value: unknown, fallback: Mode): Mode {
@@ -150,6 +164,7 @@ export function readPrefs(raw: Record<string, unknown>): Prefs {
     shuffle: flag("shuffle"),
     mode: readMode(raw.mode, defaults.mode),
     sets: raw.sets === undefined ? defaults.sets : readSets(raw.sets, defaults.sets),
+    favoritesOnly: readFavoritesOnly(raw.favoritesOnly, defaults.favoritesOnly),
     threeD: flag("threeD"),
     speed: readSpeed(raw.speed, defaults.speed),
     zoom: readInRange(raw.zoom, ZOOM_RANGE, defaults.zoom, "prefs.zoom"),

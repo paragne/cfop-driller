@@ -6,7 +6,7 @@ import { applyMoves, normalize, SOLVED } from "./cube.ts";
 import type { Cube } from "./cube.ts";
 import { parse } from "./notation.ts";
 import type { Progress } from "./progress.ts";
-import { inReadingOrder } from "./selection.ts";
+import { modeCases } from "./selection.ts";
 import { orderer } from "./shuffle.ts";
 import { starredAlg } from "./stars.ts";
 
@@ -31,8 +31,8 @@ export function startVerify(
   progress: Progress,
   random: () => number,
 ): Verify {
-  const pool = inReadingOrder(cases, progress.prefs.sets.verify);
-  // Every set holds several cases, so this is a programmer error, as in Drill.
+  const pool = modeCases(cases, progress, "verify");
+  // start and canStart refuse fewer, so this is a programmer error, as in Drill.
   if (pool.length < 2) throw new Error("verify needs at least two cases");
   const [current, ...bag] = orderer(progress.prefs.shuffle, random)(pool);
   return {

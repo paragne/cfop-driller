@@ -1,5 +1,6 @@
 import type { Case } from "../data/algorithms.ts";
 import { Invalid, isRecord, reject } from "./blob.ts";
+import { readFavorites } from "./favorites.ts";
 import { migrateV1toV2 } from "./migrate.ts";
 import { defaultPrefs, readPrefs } from "./prefs.ts";
 import type { Prefs } from "./prefs.ts";
@@ -17,6 +18,8 @@ export type Progress = {
   // Case id -> index into that case's algs the user starred. Added after v2's
   // first release, so a missing key reads as no stars at all.
   stars: Record<string, number>;
+  // Case ids, in the order they were favorited.
+  favorites: string[];
 };
 
 export type ParseResult =
@@ -26,7 +29,7 @@ export type ParseResult =
 const VERSION = 2;
 
 export function defaultProgress(): Progress {
-  return { prefs: defaultPrefs(), cards: {}, notes: {}, drillStats: {}, verifyStats: {}, stars: {} };
+  return { prefs: defaultPrefs(), cards: {}, notes: {}, drillStats: {}, verifyStats: {}, stars: {}, favorites: [] };
 }
 
 export function serialize(progress: Progress, now: number): string {
@@ -40,6 +43,7 @@ export function serialize(progress: Progress, now: number): string {
       drillStats: progress.drillStats,
       verifyStats: progress.verifyStats,
       stars: progress.stars,
+      favorites: progress.favorites,
     },
     null,
     2,
@@ -150,7 +154,9 @@ function read(text: string, cases: readonly Case[]) {
     if (!known.has(id)) dropped++;
     else stars[id] = count(value, `star ${id}`, 0);
   }
-  return { progress: { prefs, cards, notes, drillStats, verifyStats, stars }, updatedAt, dropped, migrated };
+  const favorites = readFavorites(raw.favorites, known);
+  dropped += favorites.dropped;
+  return { progress: { prefs, cards, notes, drillStats, verifyStats, stars, favorites: favorites.favorites }, updatedAt, dropped, migrated };
 }
 
 export function parseProgress(text: string, cases: readonly Case[]): ParseResult {
@@ -188,5 +194,7 @@ export function mergeProgress(local: Progress, imported: Progress): Progress {
   const verifyStats = mergeTimedStats(local.verifyStats, imported.verifyStats);
   // A star is a choice, not a history, so the local one stands.
   const stars = { ...imported.stars, ...local.stars };
-  return { prefs: local.prefs, cards, notes, drillStats, verifyStats, stars };
+  // Nothing records an unfavorite, so a case favorited on either side stays.
+  const favorites = [...new Set([...local.favorites, ...imported.favorites])];
+  return { prefs: local.prefs, cards, notes, drillStats, verifyStats, stars, favorites };
 }

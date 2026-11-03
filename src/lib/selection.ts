@@ -1,5 +1,7 @@
 import { CASE_SETS } from "../data/algorithms.ts";
 import type { Case, CaseSet } from "../data/algorithms.ts";
+import type { SetMode } from "./prefs.ts";
+import type { Progress } from "./progress.ts";
 
 // The order the home screen lists the sets in, top to bottom. It is also the
 // order an unshuffled session walks them.
@@ -29,3 +31,16 @@ export const inReadingOrder = (cases: readonly Case[], sets: readonly CaseSet[])
 // landed yet can never be chosen and started empty.
 export const offeredSets = (cases: readonly Case[]): CaseSet[] =>
   CASE_SETS.filter((set) => cases.some((c) => c.sets.includes(set)));
+
+// What a mode draws from, in reading order: its chosen sets, narrowed to the
+// favorites in them while that mode's Favorites only is on.
+export function modeCases(cases: readonly Case[], progress: Progress, mode: SetMode): Case[] {
+  const chosen = inReadingOrder(cases, progress.prefs.sets[mode]);
+  return progress.prefs.favoritesOnly[mode] ? chosen.filter((c) => progress.favorites.includes(c.id)) : chosen;
+}
+
+// Drill and Verify promise no immediate repeat, which one case cannot keep.
+export const MIN_CASES: Record<SetMode, number> = { learn: 1, drill: 2, verify: 2, gallery: 1 };
+
+export const canStart = (cases: readonly Case[], progress: Progress, mode: SetMode): boolean =>
+  modeCases(cases, progress, mode).length >= MIN_CASES[mode];

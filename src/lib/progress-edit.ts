@@ -41,6 +41,17 @@ export function toggleStar(progress: Progress, c: Case, algIndex: number): Progr
   return setStar(progress, c.id, starredAlg(c, progress.stars) === algIndex ? 0 : algIndex);
 }
 
+export function toggleFavorite(progress: Progress, id: string): Progress {
+  const { favorites } = progress;
+  return { ...progress, favorites: favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id] };
+}
+
+export function toggleFavoritesOnly(progress: Progress): Progress {
+  const { mode, favoritesOnly } = progress.prefs;
+  if (mode === "cross") throw new Error("Favorites only toggled in Cross, which has no cases");
+  return { ...progress, prefs: { ...progress.prefs, favoritesOnly: { ...favoritesOnly, [mode]: !favoritesOnly[mode] } } };
+}
+
 export function setPref(
   progress: Progress,
   key:

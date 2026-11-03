@@ -55,12 +55,14 @@ describe("serialize and parseProgress", () => {
         randomRotation: true,
         mode: "drill",
         sets: { ...SETS, learn: ["Full OLL"], drill: ["Full PLL", "F2L"] },
+        favoritesOnly: { learn: false, drill: true, verify: false, gallery: true },
         shuffle: false,
         threeD: true, speed: 2, zoom: 2, aesthetic: "gan", crossAllStickers: true, showHotkeys: false,
         skipLearnIntro: true, skipDrillIntro: false, skipVerifyIntro: true,
       },
       cards: { [A]: card(), [B]: card({ seen: 1, known: 0, lastGrade: 0 }) },
       notes: { [B]: "hook" },
+      favorites: [B, A],
     });
     expect(parseProgress(serialize(original, NOW), ALL_CASES)).toEqual({
       ok: true,
@@ -73,10 +75,10 @@ describe("serialize and parseProgress", () => {
 
   it("writes exactly the persisted keys, so UI state cannot leak in unnoticed", () => {
     const written: Record<string, unknown> = JSON.parse(serialize(progress(), NOW));
-    expect(Object.keys(written)).toEqual(["version", "updatedAt", "prefs", "cards", "notes", "drillStats", "verifyStats", "stars"]);
+    expect(Object.keys(written)).toEqual(["version", "updatedAt", "prefs", "cards", "notes", "drillStats", "verifyStats", "stars", "favorites"]);
     expect(Object.keys(progress().prefs)).toEqual([
       "showNames", "showSolutions", "showNotes", "randomRotation", "shuffle", "mode", "threeD", "speed", "zoom", "aesthetic", "crossAllStickers", "showHotkeys",
-      "skipLearnIntro", "skipDrillIntro", "skipVerifyIntro", "sets",
+      "skipLearnIntro", "skipDrillIntro", "skipVerifyIntro", "sets", "favoritesOnly",
     ]);
   });
 });
