@@ -2,13 +2,13 @@ import "./style.css";
 import { ALL_CASES } from "./data/algorithms.ts";
 import type { CaseSet } from "./data/algorithms.ts";
 import { closeCase, openCase } from "./lib/gallery.ts";
-import { shownCase } from "./lib/play.ts";
+import { caseView, shownCase } from "./lib/play.ts";
 import type { Aesthetic } from "./lib/aesthetic.ts";
 import { SHIPPED_MODES } from "./lib/prefs.ts";
 import type { Mode } from "./lib/prefs.ts";
 import { defaultProgress } from "./lib/progress.ts";
 import type { Progress } from "./lib/progress.ts";
-import { loadHints, setAesthetic, setGuided, setMode, setNote, setNumberPref, setPref, toggleSet, toggleStar } from "./lib/progress-edit.ts";
+import { loadHints, setAesthetic, setGuided, setMode, setNote, setNumberPref, setPref, toggleFavorite, toggleFavoritesOnly, toggleSet, toggleStar } from "./lib/progress-edit.ts";
 import { chooseAlt, chooseCross, start } from "./lib/screen.ts";
 import type { Action, Screen } from "./lib/screen.ts";
 import { offeredSets } from "./lib/selection.ts";
@@ -56,6 +56,7 @@ const topbar = createTopbar({
   onUndo: () => handle("undo"),
 });
 const star = (algIndex: number): void => commit(toggleStar(progress, shownCase(screen), algIndex));
+const favorite = (): void => commit(toggleFavorite(progress, shownCase(screen).id));
 const note = (text: string): void => persist(setNote(progress, shownCase(screen).id, text));
 
 const play = {
@@ -71,6 +72,7 @@ const home = createHome({
   onSet: (set) => switchSet(set),
   onShuffle: () => commit(setPref(progress, "shuffle", !progress.prefs.shuffle)),
   onRotation: () => commit(setPref(progress, "randomRotation", !progress.prefs.randomRotation)),
+  onFavoritesOnly: () => commit(toggleFavoritesOnly(progress)),
   onStart: () => handle("reveal"),
 });
 const intro = createIntro({
@@ -87,6 +89,7 @@ const flashcard = createFlashcard({
   onNext: () => handle("next"),
   onNote: note,
   onStar: star,
+  onFavorite: favorite,
   play,
 });
 const verify = createVerify({
@@ -96,6 +99,7 @@ const verify = createVerify({
   onChoose: (i) => show(chooseAlt(screen, i)),
   onNote: note,
   onStar: star,
+  onFavorite: favorite,
   onRestart: () => startMode("verify"),
   onHome: goHome,
   onSkipIntro: () => commit(setPref(progress, "skipVerifyIntro", true)),
@@ -190,6 +194,6 @@ function handle(action: Action): void {
 
 document.body.append(topbar.element, menu.element, cardMenu.element, help.element, status.element, home.element, createLegend(topbar.helpButton));
 document.body.append(gallery.element, intro.element, flashcard.element, verify.element, cross.element, summary.element);
-bindKeys(handle, (step) => flashcard.step(step) || verify.step(step) || cross.step(step), () => screen.kind === "drill" || screen.kind === "cross");
+bindKeys(handle, (step) => flashcard.step(step) || verify.step(step) || cross.step(step), () => screen.kind === "drill" || screen.kind === "cross", () => caseView(screen) !== null && favorite());
 if (loaded.problem !== null) status.show(loaded.problem === "unreadable" ? SET_ASIDE : NOT_SAVING);
 render();

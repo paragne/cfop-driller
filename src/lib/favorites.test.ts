@@ -5,7 +5,7 @@ import type { Prefs } from "./prefs.ts";
 import type { Progress } from "./progress.ts";
 import { setMode, toggleFavorite, toggleFavoritesOnly } from "./progress-edit.ts";
 import { start } from "./screen.ts";
-import { canStart, modeCases } from "./selection.ts";
+import { canStart, favoriteCount, modeCases } from "./selection.ts";
 import { mk } from "./session.fixture.ts";
 
 const [A, B, C] = ALL_CASES.map((c) => c.id);
@@ -80,6 +80,11 @@ describe("modeCases and canStart", () => {
 
   it("narrows to favorites in the chosen sets, in reading order", () => {
     expect(ids(progress(["pll", "three", "one"], true))).toEqual(["one", "three"]);
+  });
+
+  it("counts the favorites in the chosen sets whether Favorites only is on or not", () => {
+    expect(favoriteCount(cases, progress(["pll", "three", "one"], false), "drill")).toBe(2);
+    expect(favoriteCount(cases, progress(["pll", "three", "one"], true), "drill")).toBe(2);
   });
 
   it("needs one favorite for Learn and Gallery, two for Drill and Verify", () => {

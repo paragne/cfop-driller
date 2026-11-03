@@ -5,6 +5,7 @@ import { caseView, playView } from "../lib/play.ts";
 import type { Progress } from "../lib/progress.ts";
 import { cardView, crossView, introMode, resultText, verifyView } from "../lib/screen.ts";
 import type { Screen } from "../lib/screen.ts";
+import { canStart, favoriteCount, modeCases } from "../lib/selection.ts";
 import { setStats } from "../lib/stats.ts";
 import { drillPaceRows, verifyPaceRows } from "../lib/timed-stats.ts";
 import type { createCross } from "./cross.ts";
@@ -60,15 +61,19 @@ export function renderApp(
     status.dismissNotice();
   }
   if (!carding) cardMenu.close();
-  gallery.render(browsing && gallerySections(ALL_CASES, progress.prefs.sets.gallery), browsing?.open ?? null, progress);
+  gallery.render(browsing && gallerySections(modeCases(ALL_CASES, progress, "gallery"), progress.prefs.sets.gallery), browsing?.open ?? null, progress);
   topbar.setBack(browsing !== null && !onGrid);
   topbar.setUndo(screen.kind === "learn" || screen.kind === "drill" || screen.kind === "verify" || screen.kind === "cross", undoable);
+  const { mode } = progress.prefs;
   if (onHome) {
     home.render({
-      mode: progress.prefs.mode,
-      selected: progress.prefs.mode === "cross" ? [] : progress.prefs.sets[progress.prefs.mode],
+      mode,
+      selected: mode === "cross" ? [] : progress.prefs.sets[mode],
       shuffle: progress.prefs.shuffle,
       rotation: progress.prefs.randomRotation,
+      favoritesOnly: mode !== "cross" && progress.prefs.favoritesOnly[mode],
+      favoriteCount: mode === "cross" ? 0 : favoriteCount(ALL_CASES, progress, mode),
+      startable: mode === "cross" || canStart(ALL_CASES, progress, mode),
       stats: setStats(ALL_CASES, progress.cards, Date.now()),
       drillPace: drillPaceRows(ALL_CASES, progress.drillStats, progress.stars),
       verifyPace: verifyPaceRows(ALL_CASES, progress.verifyStats, progress.stars),

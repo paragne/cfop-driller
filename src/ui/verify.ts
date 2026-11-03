@@ -6,7 +6,7 @@ import { renderSolution } from "../lib/solution.ts";
 import { starredAlg } from "../lib/stars.ts";
 import { choices, expected, regrip } from "../lib/verify.ts";
 import type { Verify } from "../lib/verify.ts";
-import { el, keyedButton, onStarClick, skipButton, toggleButton } from "./dom.ts";
+import { el, favoriteButton, keyedButton, onStarClick, skipButton, toggleButton } from "./dom.ts";
 import { createNotes } from "./notes.ts";
 import { createPlayPanel } from "./play-panel.ts";
 import type { PlayHandlers } from "./play-panel.ts";
@@ -18,6 +18,7 @@ type Handlers = {
   onChoose: (i: number) => void;
   onNote: (text: string) => void;
   onStar: (algIndex: number) => void;
+  onFavorite: () => void;
   onRestart: () => void;
   onHome: () => void;
   onSkipIntro: () => void;
@@ -35,7 +36,7 @@ const READY_COPY: readonly string[] = [
 ];
 
 // Built once, like flashcard: render() only syncs what the phase says.
-export function createVerify({ onPrimary, onMismatch, onMatch, onChoose, onNote, onStar, onRestart, onHome, onSkipIntro, play }: Handlers) {
+export function createVerify({ onPrimary, onMismatch, onMatch, onChoose, onNote, onStar, onFavorite, onRestart, onHome, onSkipIntro, play }: Handlers) {
   const element = el("section", "card verify");
   const meta = el("p", "meta");
   const streak = el("p", "streak");
@@ -45,10 +46,13 @@ export function createVerify({ onPrimary, onMismatch, onMatch, onChoose, onNote,
   const stage = createPlayPanel(play);
   figure.append(stage.element);
   const name = el("p", "name");
+  const favorite = favoriteButton(onFavorite);
+  const nameRow = el("div", "name-row");
+  nameRow.append(name, favorite.node);
   const notes = createNotes(onNote);
   // As on the flashcard: a long note must not push the meta line away from the name.
   const lead = el("div", "lead");
-  lead.append(name, meta);
+  lead.append(nameRow, meta);
   const headline = el("div", "headline");
   headline.append(lead, notes.element);
   const solution = el("div", "solution");
@@ -122,6 +126,8 @@ export function createVerify({ onPrimary, onMismatch, onMatch, onChoose, onNote,
       shownCase = v.current.id;
     }
     notes.show(progress.notes[v.current.id] ?? "", progress.prefs.showNotes);
+    favorite.node.hidden = v.phase === "ready";
+    favorite.show(progress.favorites.includes(v.current.id));
     for (const kbd of kbds) kbd.hidden = !progress.prefs.showHotkeys;
     skipIntro.hidden = v.phase !== "ready";
 

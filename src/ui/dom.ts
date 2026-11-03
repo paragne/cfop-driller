@@ -60,3 +60,17 @@ export function onStarClick(container: HTMLElement, onStar: (algIndex: number) =
     if (target !== null) onStar(Number(target.dataset.algStar));
   });
 }
+
+// The case's own heart, beside its name. Unrelated to the alg stars, which
+// pick the alg a case plays.
+export function favoriteButton(onClick: () => void) {
+  const node = el("button", "favorite");
+  node.type = "button";
+  node.setAttribute("aria-label", "Favorite this case");
+  node.addEventListener("click", onClick);
+  const show = (on: boolean): void => {
+    node.setAttribute("aria-pressed", String(on));
+    node.textContent = on ? "♥" : "♡";
+  };
+  return { node, show };
+}

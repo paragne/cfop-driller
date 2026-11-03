@@ -43,6 +43,11 @@ export function actionForKey({ key, typing, modifier, repeat, control = false, c
   return BINDINGS.get(key.toLowerCase()) ?? null;
 }
 
+// Not an Action: a favorite edits progress, not the screen, so undo never
+// sees it, like an alg star.
+export const isFavoriteKey = ({ key, typing, modifier, repeat }: KeyInput): boolean =>
+  !typing && !modifier && !repeat && key.toLowerCase() === "f";
+
 export type Step = "back" | "forward" | "start" | "end";
 
 // Left and right step, up and down jump to the end and the start. Arrows also move a caret in a note and a slider's thumb, so they yield to
@@ -61,14 +66,20 @@ export const editingKey = (target: EventTarget | null): boolean =>
 
 // `onStep` says whether it used the key, so an arrow with no 3D view to step
 // keeps its default. `nextAvailable` says whether Drill's Next button is the
-// one currently on screen, checked fresh on every keydown.
-export function bindKeys(onAction: (action: Action) => void, onStep: (step: Step) => boolean, nextAvailable: () => boolean): void {
+// one currently on screen, checked fresh on every keydown. `onFavorite` runs on
+// every f and must ignore a screen with no case up.
+export function bindKeys(onAction: (action: Action) => void, onStep: (step: Step) => boolean, nextAvailable: () => boolean, onFavorite: () => void): void {
   const typing = (e: KeyboardEvent) => e.target instanceof HTMLTextAreaElement;
 
   document.addEventListener("keydown", (e) => {
     const step = stepForKey({ key: e.key, typing: editingKey(e.target), modifier: e.ctrlKey || e.metaKey || e.altKey });
     if (step !== null && onStep(step)) {
       e.preventDefault();
+      return;
+    }
+    if (isFavoriteKey({ key: e.key, typing: typing(e), modifier: e.ctrlKey || e.metaKey || e.altKey, repeat: e.repeat })) {
+      e.preventDefault();
+      onFavorite();
       return;
     }
     const action = actionForKey({

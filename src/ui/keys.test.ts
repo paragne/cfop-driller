@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { actionForKey, stepForKey } from "./keys.ts";
+import { actionForKey, isFavoriteKey, stepForKey } from "./keys.ts";
 import type { Action } from "../lib/screen.ts";
 
 const press = (
@@ -88,6 +88,23 @@ describe("Enter", () => {
 
   it("leaves the other keys alone when a control has focus", () => {
     expect(press(" ", { control: true })).toBe("reveal");
+  });
+});
+
+describe("isFavoriteKey", () => {
+  const favorite = (key: string, over: Partial<{ typing: boolean; modifier: boolean; repeat: boolean }> = {}) =>
+    isFavoriteKey({ key, typing: false, modifier: false, repeat: false, ...over });
+
+  it("is f in either case, and no other key", () => {
+    expect([favorite("f"), favorite("F"), favorite("g")]).toEqual([true, true, false]);
+  });
+
+  it("yields to a note, a browser shortcut and auto-repeat", () => {
+    expect([favorite("f", { typing: true }), favorite("f", { modifier: true }), favorite("f", { repeat: true })]).toEqual([false, false, false]);
+  });
+
+  it("is never an Action, so undo cannot reach it", () => {
+    expect(press("f")).toBeNull();
   });
 });
 

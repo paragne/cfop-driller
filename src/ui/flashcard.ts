@@ -5,7 +5,7 @@ import { renderCase, viewFor } from "../lib/render.ts";
 import type { CardView } from "../lib/screen.ts";
 import { renderSolution } from "../lib/solution.ts";
 import { starredAlg } from "../lib/stars.ts";
-import { el, keyedButton, onStarClick } from "./dom.ts";
+import { el, favoriteButton, keyedButton, onStarClick } from "./dom.ts";
 import { createNotes } from "./notes.ts";
 import { createPlayPanel } from "./play-panel.ts";
 import type { PlayHandlers } from "./play-panel.ts";
@@ -17,17 +17,22 @@ type Handlers = {
   onNext: () => void;
   onNote: (text: string) => void;
   onStar: (algIndex: number) => void;
+  onFavorite: () => void;
   play: PlayHandlers;
 };
 
 // Built once and never rebuilt. render() only syncs what state says, so the
 // textarea keeps its caret and focus.
-export function createFlashcard({ onReveal, onDontKnow, onKnow, onNext, onNote, onStar, play }: Handlers) {
+export function createFlashcard({ onReveal, onDontKnow, onKnow, onNext, onNote, onStar, onFavorite, play }: Handlers) {
   const element = el("section", "card");
   const figure = el("figure", "case");
   const stage = createPlayPanel(play);
   figure.append(stage.element);
   const name = el("p", "name");
+  // Outside the name, so a hidden name still leaves the heart to press.
+  const favorite = favoriteButton(onFavorite);
+  const nameRow = el("div", "name-row");
+  nameRow.append(name, favorite.node);
   const solution = el("div", "solution");
   onStarClick(solution, onStar);
   const notes = createNotes(onNote);
@@ -45,7 +50,7 @@ export function createFlashcard({ onReveal, onDontKnow, onKnow, onNext, onNote, 
   // The note sits to the right of the name and meta line together, so a long
   // note grows downward without pushing the meta line away from the name.
   const lead = el("div", "lead");
-  lead.append(name, meta);
+  lead.append(nameRow, meta);
   const headline = el("div", "headline");
   headline.append(lead, notes.element);
   element.append(headline, figure, solution, actions);
@@ -81,6 +86,7 @@ export function createFlashcard({ onReveal, onDontKnow, onKnow, onNext, onNote, 
     }
 
     notes.show(progress.notes[c.id] ?? "", progress.prefs.showNotes);
+    favorite.show(progress.favorites.includes(c.id));
 
     // Revealing answers the whole card, so a hidden name comes back with the alg.
     const showName = progress.prefs.showNames || view.revealed;

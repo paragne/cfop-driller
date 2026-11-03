@@ -1,7 +1,7 @@
 import { SET_GROUP } from "../data/algorithms.ts";
 import type { CaseSet } from "../data/algorithms.ts";
 import type { Mode } from "../lib/prefs.ts";
-import { SET_ORDER } from "../lib/selection.ts";
+import { MIN_CASES, SET_ORDER } from "../lib/selection.ts";
 import { tickStates } from "../lib/stats.ts";
 import type { SetStats } from "../lib/stats.ts";
 import type { PaceRow } from "../lib/timed-stats.ts";
@@ -18,6 +18,7 @@ type Handlers = {
   onSet: (set: CaseSet) => void;
   onShuffle: () => void;
   onRotation: () => void;
+  onFavoritesOnly: () => void;
   onStart: () => void;
 };
 
@@ -26,6 +27,10 @@ export type HomeView = {
   selected: readonly CaseSet[];
   shuffle: boolean;
   rotation: boolean;
+  favoritesOnly: boolean;
+  // Favorites in the chosen sets, whether Favorites only is on or not.
+  favoriteCount: number;
+  startable: boolean;
   stats: readonly SetStats[];
   drillPace: readonly PaceRow[];
   verifyPace: readonly PaceRow[];
@@ -78,7 +83,7 @@ function iconToggle(label: string, markup: string, onClick: () => void): HTMLBut
   return button;
 }
 
-export function createHome({ modes, sets, onMode, onSet, onShuffle, onRotation, onStart }: Handlers) {
+export function createHome({ modes, sets, onMode, onSet, onShuffle, onRotation, onFavoritesOnly, onStart }: Handlers) {
   const modeButtons = new Map(modes.map((mode) => [mode, toggleButton(LABEL[mode], () => onMode(mode))]));
   const setButtons = new Map(sets.map((set) => [set, toggleButton(SET_LABEL[set], () => onSet(set))]));
 
@@ -104,8 +109,11 @@ export function createHome({ modes, sets, onMode, onSet, onShuffle, onRotation, 
   const shuffle = iconToggle("Toggle Shuffle", SHUFFLE_ICON, onShuffle);
   const rotation = iconToggle("Toggle Random AUF", AUF_ICON, onRotation);
   const start = keyedButton("primary compact", "Start", "space", onStart);
+  const favorites = toggleButton("", onFavoritesOnly);
   const options = el("div", "options");
-  options.append(shuffle, rotation, start.node);
+  options.append(shuffle, rotation, favorites, start.node);
+  // Says why Start is off when the sets are chosen but the favorites are too few.
+  const short = el("p", "hint");
 
   const learnHeading = el("h3", "stat-table-title", "Learn");
   const stats = el("div", "stats");
@@ -125,11 +133,11 @@ export function createHome({ modes, sets, onMode, onSet, onShuffle, onRotation, 
   foot.append(credit);
 
   const element = el("main", "home");
-  element.append(modeBox, ...setRows, options, learnHeading, stats, drillTable.element, verifyTable.element, foot);
+  element.append(modeBox, ...setRows, options, short, learnHeading, stats, drillTable.element, verifyTable.element, foot);
 
   return {
     element,
-    render({ mode, selected, shuffle: shuffled, rotation: randomAuf, stats: view, drillPace, verifyPace }: HomeView): void {
+    render({ mode, selected, shuffle: shuffled, rotation: randomAuf, favoritesOnly, favoriteCount, startable, stats: view, drillPace, verifyPace }: HomeView): void {
       for (const [m, button] of modeButtons) {
         button.setAttribute("aria-pressed", String(m === mode));
       }
@@ -141,7 +149,15 @@ export function createHome({ modes, sets, onMode, onSet, onShuffle, onRotation, 
         button.disabled = mode === "cross" || (SET_GROUP[set] === "F2L" && mode === "verify");
       }
       const crossing = mode === "cross";
-      start.node.disabled = !crossing && selected.length === 0;
+      start.node.disabled = !startable;
+      favorites.textContent = `Favorites only (${favoriteCount})`;
+      favorites.setAttribute("aria-pressed", String(favoritesOnly));
+      favorites.disabled = crossing;
+      short.hidden = crossing || !favoritesOnly || selected.length === 0 || startable;
+      if (!crossing) {
+        const needed = MIN_CASES[mode];
+        short.textContent = `${LABEL[mode]} needs ${needed === 1 ? "a favorite" : `${needed} favorites`} in the chosen sets.`;
+      }
       // A gallery has no order to shuffle and no AUF to turn; Cross has neither
       // to choose.
       shuffle.hidden = mode === "gallery";

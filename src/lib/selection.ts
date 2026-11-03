@@ -32,12 +32,19 @@ export const inReadingOrder = (cases: readonly Case[], sets: readonly CaseSet[])
 export const offeredSets = (cases: readonly Case[]): CaseSet[] =>
   CASE_SETS.filter((set) => cases.some((c) => c.sets.includes(set)));
 
+const favored = (cases: readonly Case[], progress: Progress): Case[] =>
+  cases.filter((c) => progress.favorites.includes(c.id));
+
 // What a mode draws from, in reading order: its chosen sets, narrowed to the
 // favorites in them while that mode's Favorites only is on.
 export function modeCases(cases: readonly Case[], progress: Progress, mode: SetMode): Case[] {
   const chosen = inReadingOrder(cases, progress.prefs.sets[mode]);
-  return progress.prefs.favoritesOnly[mode] ? chosen.filter((c) => progress.favorites.includes(c.id)) : chosen;
+  return progress.prefs.favoritesOnly[mode] ? favored(chosen, progress) : chosen;
 }
+
+// Whether Favorites only is on or not, so the toggle says what it would leave.
+export const favoriteCount = (cases: readonly Case[], progress: Progress, mode: SetMode): number =>
+  favored(inSets(cases, progress.prefs.sets[mode]), progress).length;
 
 // Drill and Verify promise no immediate repeat, which one case cannot keep.
 export const MIN_CASES: Record<SetMode, number> = { learn: 1, drill: 2, verify: 2, gallery: 1 };
