@@ -50,14 +50,14 @@ describe("press on a verify screen", () => {
     expect(press(attempt, "dontKnow", ctx()).screen).toBe(attempt);
   });
 
-  it("know (Match) advances to the next step, grading nothing but the match itself", () => {
+  it.each(["know", "reveal"] as const)("%s (Match) advances to the next step, grading nothing but the match itself", (action) => {
     const p = progress();
     let state = { screen: start("verify", ctx(p)), progress: p };
     state = press(state.screen, "reveal", ctx(state.progress)); // attempt
     const id = verifyView(state.screen)?.current.id ?? "";
     state = press(state.screen, "reveal", ctx(state.progress)); // checked, records the time
     const before = verifyView(state.screen);
-    const result = press(state.screen, "know", ctx(state.progress));
+    const result = press(state.screen, action, ctx(state.progress));
     expect(verifyView(result.screen)?.phase).toBe("attempt");
     expect(verifyView(result.screen)?.matches).toBe(1);
     expect(verifyView(result.screen)?.current.id).not.toBe(before?.current.id);
@@ -101,9 +101,8 @@ describe("press on a verify screen", () => {
 describe("a long session", () => {
   it("never finishes: 30 matches later the verify view is still up, with no summary", () => {
     const p = progress();
-    let state = { screen: start("verify", ctx(p)), progress: p };
+    let state = press(start("verify", ctx(p)), "reveal", ctx(p)); // attempt
     for (let step = 0; step < 30; step++) {
-      state = press(state.screen, "reveal", ctx(state.progress));
       state = press(state.screen, "reveal", ctx(state.progress));
       state = press(state.screen, "know", ctx(state.progress));
     }

@@ -22,6 +22,7 @@ const BINDINGS = new Map<string, Action>([
   [" ", "reveal"],
   ["1", "dontKnow"],
   ["2", "know"],
+  ["x", "dontKnow"],
   ["n", "toggleNames"],
   ["h", "toggleHints"],
   ["u", "undo"],

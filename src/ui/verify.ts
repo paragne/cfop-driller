@@ -64,8 +64,8 @@ export function createVerify({ onPrimary, onMismatch, onMatch, onChoose, onNote,
   const regripLine = el("p", "hint");
 
   const primary = keyedButton("primary", "Begin", "space / num0", onPrimary);
-  const mismatch = keyedButton("", "Mismatch", "1 / num3", onMismatch);
-  const match = keyedButton("", "Match", "2 / num.", onMatch);
+  const mismatch = keyedButton("", "Mismatch", "x / num3", onMismatch);
+  const match = keyedButton("", "Match", "space / num.", onMatch);
   const kbds = [primary.kbd, mismatch.kbd, match.kbd];
   const skipIntro = skipButton(onSkipIntro, onPrimary);
   // Only shown after a Mismatch: the streak is over, so the user is offered a

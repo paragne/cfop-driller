@@ -12,6 +12,8 @@ describe("actionForKey", () => {
     [" ", "reveal"],
     ["1", "dontKnow"],
     ["2", "know"],
+    ["x", "dontKnow"],
+    ["X", "dontKnow"],
     ["n", "toggleNames"],
     ["N", "toggleNames"],
     ["h", "toggleHints"],
