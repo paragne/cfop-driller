@@ -85,10 +85,10 @@ export function createFlashcard({ onReveal, onDontKnow, onKnow, onNext, onNote, 
       solutionHtml = html;
     }
 
-    notes.show(progress.notes[c.id] ?? "", progress.prefs.showNotes);
     favorite.show(progress.favorites.includes(c.id));
 
-    // Revealing answers the whole card, so a hidden name comes back with the alg.
+    // Revealing answers the whole card, so a hidden name and hint come back with the alg.
+    notes.show(progress.notes[c.id] ?? "", progress.prefs.showNotes || view.revealed);
     const showName = progress.prefs.showNames || view.revealed;
     name.hidden = !showName || name.textContent === "";
     meta.hidden = !showName;

@@ -36,7 +36,7 @@ export type Screen =
   | { kind: "cross"; round: CrossRound };
 
 // "undo" is handled by undo.ts, around press: it is history, not a screen.
-export type Action = "reveal" | "dontKnow" | "know" | "next" | "toggleNames" | "undo";
+export type Action = "reveal" | "dontKnow" | "know" | "next" | "toggleNames" | "toggleHints" | "undo";
 
 export type Context = {
   progress: Progress;
@@ -105,6 +105,9 @@ export function press(
   if (screen.kind === "cross") return { screen: { kind: "cross", round: pressCross(screen.round, action, random) }, progress };
   if (action === "toggleNames") {
     return { screen, progress: setPref(progress, "showNames", !progress.prefs.showNames) };
+  }
+  if (action === "toggleHints") {
+    return { screen, progress: setPref(progress, "showNotes", !progress.prefs.showNotes) };
   }
   if (screen.kind === "gallery") return unchanged;
   if (screen.kind === "intro") {

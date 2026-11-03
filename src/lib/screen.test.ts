@@ -86,6 +86,15 @@ describe("toggleNames", () => {
   });
 });
 
+describe("toggleHints", () => {
+  it.each([learn(), drill()])("flips the pref on a $kind screen and keeps the screen", (screen) => {
+    const context = ctx();
+    const next = press(screen, "toggleHints", context);
+    expect(next.screen).toBe(screen);
+    expect(next.progress.prefs.showNotes).toBe(!context.progress.prefs.showNotes);
+  });
+});
+
 describe("learn", () => {
   it("reveal toggles the solution", () => {
     const next = press(learn(), "reveal", ctx());
