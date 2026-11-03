@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-11-03 (hint key, bookmarks, Enter for Next)
+Updated: 2026-11-03 (OLL 29, 49, 50 hint text)
 
 ## Current task
 Task 6 (custom sets). Not started. Likely bigger than one session: split it in this file before writing code.
@@ -21,9 +21,10 @@ Task 6 (custom sets). Not started. Likely bigger than one session: split it in t
 - Setup through cleanup (2026-10-15 to 10-23), Squeegee and Stairs swaps (10-25). Owner confirmed.
 - OLL, status banner, card menu 2D/3D (11-01), undo (11-02), favorites (11-03, 4487d58, 72e3c5d). All owner confirmed.
 - 5b (2026-11-03), not yet owner confirmed. 17c4553: h toggles prefs.showNotes; Reveal shows the hint (showNotes || revealed, like names). 448c3cd: favorites are "bookmarks" in UI copy only, MDI bookmark icon (outline off, filled on), key b. dd12e28: h label on the Hints toggle; home "Bookmarked only" is an icon toggle, count in its tooltip. 45fe4bf: n always toggles names, Enter is Next in Drill and Cross, Next label "enter / num.". d6f0d06: Enter yields only to a :focus-visible control. npm run check exit 0, 7620 tests.
+- 0affff2 (2026-11-03): hint text for OLL 29 WTF, 49 Squeezy, 50 Anti-Squeezy now matches docs/oll.csv. Data only, not yet owner checked.
 
 ## Next (owner)
-- Check 5b in the browser (see last session's handoff list).
+- Check 5b in the browser (see last session's handoff list) and the three new OLL hints.
 - README. Owner writes it. Credit CubeHead.
 - Push main to origin. Pushing deploys production.
 - Project notes Accessibility line: add h (hints) and b (bookmark). n and Enter now match it.
@@ -52,7 +53,6 @@ None.
 - docs/oll-mapping.md table is out of date for OLL 1-20 and 28-57 (note at the top says so).
 - run-cfop-driller driver.mjs fails on this devbox (vite reachability check), so no screenshots.
 - impeccable detect: no primary findings, 10 advisory (font sizes off the DESIGN.md ramp).
-- Tests that start Cross need a seeded random; a constant random never finishes the scramble and hangs vitest.
-- Install with npm ci only.
+- Tests that start Cross need a seeded random; a constant random never finishes the scramble and hangs vitest. Install with npm ci only.
 - references/ is gitignored. It exists on this devbox and holds the two 3D reference photos.
 - Local main is ahead of origin. git push fails on the devbox: no GitHub credentials.
