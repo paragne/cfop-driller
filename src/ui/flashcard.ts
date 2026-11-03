@@ -41,7 +41,7 @@ export function createFlashcard({ onReveal, onDontKnow, onKnow, onNext, onNote, 
   const dontKnow = keyedButton("", "Don't know", "1 / num3", onDontKnow);
   const know = keyedButton("", "Know it", "2 / num.", onKnow);
   const grades = [dontKnow.node, know.node];
-  const next = keyedButton("", "Next", "n / num.", onNext);
+  const next = keyedButton("", "Next", "enter / num.", onNext);
   const kbds = [reveal.kbd, dontKnow.kbd, know.kbd, next.kbd];
   const actions = el("nav", "actions");
   actions.append(reveal.node, ...grades, next.node);

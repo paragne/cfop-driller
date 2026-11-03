@@ -5,8 +5,8 @@ import type { Action } from "../lib/screen.ts";
 // (KeyboardEvent.code): the numpad's own 0, decimal and 3 need their own
 // triggers, since a shared key's reliance on whatever button last took focus
 // made it land on the wrong button as often as the right one. `nextAvailable`
-// is true only while Drill's Next button is the one on screen, so "n" can
-// mean Next there without giving up its Names-toggle meaning everywhere else.
+// is true only while a Next button is the one on screen, so Enter means Next
+// there and nothing anywhere else.
 type KeyInput = {
   key: string;
   typing: boolean;
@@ -40,7 +40,7 @@ export function actionForKey({ key, typing, modifier, repeat, control = false, c
   if (typing || modifier || repeat || (control && key === "Enter")) return null;
   const numpad = code === undefined ? undefined : NUMPAD_BINDINGS.get(code);
   if (numpad !== undefined) return numpad;
-  if (nextAvailable && key.toLowerCase() === "n") return "next";
+  if (nextAvailable && key === "Enter") return "next";
   return BINDINGS.get(key.toLowerCase()) ?? null;
 }
 
@@ -66,7 +66,7 @@ export const editingKey = (target: EventTarget | null): boolean =>
   target instanceof HTMLTextAreaElement || (target instanceof HTMLInputElement && target.type === "range");
 
 // `onStep` says whether it used the key, so an arrow with no 3D view to step
-// keeps its default. `nextAvailable` says whether Drill's Next button is the
+// keeps its default. `nextAvailable` says whether a Next button is the
 // one currently on screen, checked fresh on every keydown. `onFavorite` runs on
 // every b and must ignore a screen with no case up.
 export function bindKeys(onAction: (action: Action) => void, onStep: (step: Step) => boolean, nextAvailable: () => boolean, onFavorite: () => void): void {

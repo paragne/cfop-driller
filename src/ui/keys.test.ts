@@ -28,15 +28,8 @@ describe("actionForKey", () => {
     },
   );
 
-  it("n means next instead of toggling names while Drill's Next button is on screen", () => {
-    expect(press("n", { nextAvailable: true })).toBe("next");
-    expect(press("N", { nextAvailable: true })).toBe("next");
-  });
-
-  it("still does nothing for a nextAvailable n while typing, modified or repeated", () => {
-    expect(press("n", { nextAvailable: true, typing: true })).toBeNull();
-    expect(press("n", { nextAvailable: true, modifier: true })).toBeNull();
-    expect(press("n", { nextAvailable: true, repeat: true })).toBeNull();
+  it("n toggles names even while a Next button is on screen", () => {
+    expect(press("n", { nextAvailable: true })).toBe("toggleNames");
   });
 
   it.each([" ", "1", "2", "n"])("does nothing for %j while typing in a note", (key) => {
@@ -80,12 +73,22 @@ describe("the numpad", () => {
 });
 
 describe("Enter", () => {
+  it("means next while a Next button is on screen", () => {
+    expect(press("Enter", { nextAvailable: true })).toBe("next");
+  });
+
+  it("does nothing while typing, modified or repeated", () => {
+    expect(press("Enter", { nextAvailable: true, typing: true })).toBeNull();
+    expect(press("Enter", { nextAvailable: true, modifier: true })).toBeNull();
+    expect(press("Enter", { nextAvailable: true, repeat: true })).toBeNull();
+  });
+
   it("does nothing while typing in a note", () => {
     expect(press("Enter", { typing: true })).toBeNull();
   });
 
   it("does nothing on a focused button, link or field, where it already activates them", () => {
-    expect(press("Enter", { control: true })).toBeNull();
+    expect(press("Enter", { control: true, nextAvailable: true })).toBeNull();
   });
 
   it("leaves the other keys alone when a control has focus", () => {

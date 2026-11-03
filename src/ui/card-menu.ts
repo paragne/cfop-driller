@@ -47,8 +47,7 @@ export function createCardMenu({ onNames, onToggle, onGuided, onView, touchPrima
       blind.setAttribute("aria-pressed", String(aids.every((on) => !on)));
       guided.setAttribute("aria-pressed", String(aids.every((on) => on)));
       names.node.setAttribute("aria-pressed", String(prefs.showNames));
-      // In Drill, n means Next, so the Names toggle has no key there.
-      names.kbd.hidden = !prefs.showHotkeys || prefs.mode === "drill";
+      names.kbd.hidden = !prefs.showHotkeys;
       notes.kbd.hidden = !prefs.showHotkeys;
       autoReveal.setAttribute("aria-pressed", String(prefs.showSolutions));
       notes.node.setAttribute("aria-pressed", String(prefs.showNotes));

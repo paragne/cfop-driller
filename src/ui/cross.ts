@@ -30,7 +30,7 @@ export function createCross({ onReveal, onNext, onChoose, play }: Handlers) {
   solutions.append(heading, list);
 
   const reveal = keyedButton("primary", "Reveal", "space / num0", onReveal);
-  const next = keyedButton("", "Next", "n / num.", onNext);
+  const next = keyedButton("", "Next", "enter / num.", onNext);
   const actions = el("nav", "actions");
   actions.append(reveal.node, next.node);
   element.append(figure, scramble, solutions, actions);
