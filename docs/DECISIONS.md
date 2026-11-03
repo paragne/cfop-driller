@@ -64,3 +64,7 @@ Format: date | decision | reason. Append only.
 2026-11-02 | Undo lives in src/lib/undo.ts as act(), a wrapper around press(); press() throws on "undo" | Keeps the screen state machine free of history; history is a pure value main.ts threads through
 2026-11-02 | Undo restores the screen plus cards, drillStats and verifyStats only, 20 steps deep, back to the card as first shown | Rolls back grades and times without taking back notes, stars or prefs changed since
 2026-11-02 | One Undo button in the topbar, not one per card screen | One control for four modes, next to the other card tools
+2026-11-03 | Favorites are a case-level heart stored as progress.favorites (id list), separate from progress.stars (preferred alg) | Two stars with different meanings on one card would read as one control
+2026-11-03 | Every set mode draws its cases through selection.ts modeCases; canStart enforces MIN_CASES (Learn and Gallery 1, Drill and Verify 2), and start() falls back to home below it | One place applies Favorites only, and a Restart after an unfavorite cannot hit Drill's or Verify's two-case throw
+2026-11-03 | The f key is not an Action and never passes through press() or undo | A favorite edits progress, not the screen, like an alg star
+2026-11-03 | Merge import unions favorites | Nothing records an unfavorite, so there is no history to prefer one side by
