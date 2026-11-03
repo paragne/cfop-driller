@@ -1,7 +1,8 @@
 import type { Action } from "../lib/screen.ts";
 
-// `control` is a focused button, link or field, where Enter already means
-// something and must keep meaning it. `code` is the physical key
+// `control` is a button, link or field focused from the keyboard, where Enter
+// already means something and must keep meaning it. A clicked button keeps
+// focus too, but Enter there means Next, not a second click. `code` is the physical key
 // (KeyboardEvent.code): the numpad's own 0, decimal and 3 need their own
 // triggers, since a shared key's reliance on whatever button last took focus
 // made it land on the wrong button as often as the right one. `nextAvailable`
@@ -88,7 +89,9 @@ export function bindKeys(onAction: (action: Action) => void, onStep: (step: Step
       typing: typing(e),
       modifier: e.ctrlKey || e.metaKey || e.altKey,
       repeat: e.repeat,
-      control: e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement || e.target instanceof HTMLInputElement,
+      control:
+        (e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement || e.target instanceof HTMLInputElement) &&
+        e.target.matches(":focus-visible"),
       code: e.code,
       nextAvailable: nextAvailable(),
     });
