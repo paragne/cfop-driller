@@ -6,7 +6,7 @@ const TOPICS: readonly (readonly [string, string])[] = [
   ["Drill", "Endless cases, nothing graded or saved. Enter shows the next one."],
   ["Verify", "Do each case's algorithm on your cube, then check the cube against the picture. It runs until you go home."],
   ["Gallery", "Every case in the sets you pick, as a grid. Tap one for its full card. Back returns to the same place in the grid. Nothing is graded or timed."],
-  ["Keys", "Space reveals. N hides or shows the name. H hides or shows the hint. B bookmarks the case or removes its bookmark. U undoes the last grade or card. In 3D, left and right step through the algorithm, down goes to the start and up to the end."],
+  ["Keys", "Space reveals. N hides or shows the name, except in Drill, where it shows the next case. H hides or shows the hint. B bookmarks the case or removes its bookmark. U undoes the last grade or card. In 3D, left and right step through the algorithm, down goes to the start and up to the end."],
   ["Shuffle", "Off, cases come in the order the sets are listed. Random AUF turns OLL and PLL pictures so you learn them from any angle."],
   ["Your data", "Progress lives in this browser. Save Data downloads it, and Load Data brings it back on another device."],
 ];

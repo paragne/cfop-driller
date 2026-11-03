@@ -22,7 +22,7 @@ export function createCardMenu({ onNames, onToggle, onGuided, onView, touchPrima
   const blind = toggleButton("Blind", () => onGuided(false));
   const guided = toggleButton("Guided", () => onGuided(true));
   const names = keyedButton("toggle", "Names", "n", onNames);
-  const notes = toggleButton("Hints", () => onToggle("showNotes"));
+  const notes = keyedButton("toggle", "Hints", "h", () => onToggle("showNotes"));
   const autoReveal = toggleButton("Auto-reveal", () => onToggle("showSolutions"));
   const hotkeys = toggleButton("Hotkeys", () => onToggle("showHotkeys"));
   const allStickers = toggleButton("All stickers", () => onToggle("crossAllStickers"));
@@ -32,7 +32,7 @@ export function createCardMenu({ onNames, onToggle, onGuided, onView, touchPrima
   const presets = el("div", "presets");
   presets.append(blind, guided);
   const toggles = el("div", "card-prefs");
-  toggles.append(names.node, notes, autoReveal, hotkeys, allStickers);
+  toggles.append(names.node, notes.node, autoReveal, hotkeys, allStickers);
   const view = el("div", "view");
   view.append(flat, threeD);
   const element = el("section", "data card-menu");
@@ -47,9 +47,11 @@ export function createCardMenu({ onNames, onToggle, onGuided, onView, touchPrima
       blind.setAttribute("aria-pressed", String(aids.every((on) => !on)));
       guided.setAttribute("aria-pressed", String(aids.every((on) => on)));
       names.node.setAttribute("aria-pressed", String(prefs.showNames));
-      names.kbd.hidden = !prefs.showHotkeys;
+      // In Drill, n means Next, so the Names toggle has no key there.
+      names.kbd.hidden = !prefs.showHotkeys || prefs.mode === "drill";
+      notes.kbd.hidden = !prefs.showHotkeys;
       autoReveal.setAttribute("aria-pressed", String(prefs.showSolutions));
-      notes.setAttribute("aria-pressed", String(prefs.showNotes));
+      notes.node.setAttribute("aria-pressed", String(prefs.showNotes));
       hotkeys.setAttribute("aria-pressed", String(prefs.showHotkeys));
       allStickers.setAttribute("aria-pressed", String(prefs.crossAllStickers));
       // A mode, not a per-card choice, so it stays pressed from card to card.
@@ -60,7 +62,7 @@ export function createCardMenu({ onNames, onToggle, onGuided, onView, touchPrima
       // sticker toggle is the one card setting it adds.
       const crossing = prefs.mode === "cross";
       names.node.hidden = crossing;
-      notes.hidden = crossing;
+      notes.node.hidden = crossing;
       allStickers.hidden = !crossing;
       // Verify has no per-card solution reveal, since the algorithm only
       // appears after a Mismatch, and a gallery card always shows it.

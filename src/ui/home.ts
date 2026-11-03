@@ -6,7 +6,7 @@ import { tickStates } from "../lib/stats.ts";
 import type { SetStats } from "../lib/stats.ts";
 import type { PaceRow } from "../lib/timed-stats.ts";
 import { el, keyedButton, toggleButton } from "./dom.ts";
-import { AUF_ICON, CREDIT_MARK, SHUFFLE_ICON } from "./icons.ts";
+import { AUF_ICON, BOOKMARK_ICON, CREDIT_MARK, SHUFFLE_ICON } from "./icons.ts";
 import { createStatsTable } from "./stats-table.ts";
 
 type Handlers = {
@@ -109,7 +109,7 @@ export function createHome({ modes, sets, onMode, onSet, onShuffle, onRotation, 
   const shuffle = iconToggle("Toggle Shuffle", SHUFFLE_ICON, onShuffle);
   const rotation = iconToggle("Toggle Random AUF", AUF_ICON, onRotation);
   const start = keyedButton("primary compact", "Start", "space", onStart);
-  const favorites = toggleButton("", onFavoritesOnly);
+  const favorites = iconToggle("Bookmarked only", BOOKMARK_ICON, onFavoritesOnly);
   const options = el("div", "options");
   options.append(shuffle, rotation, favorites, start.node);
   // Says why Start is off when the sets are chosen but the favorites are too few.
@@ -150,7 +150,9 @@ export function createHome({ modes, sets, onMode, onSet, onShuffle, onRotation, 
       }
       const crossing = mode === "cross";
       start.node.disabled = !startable;
-      favorites.textContent = `Bookmarked only (${favoriteCount})`;
+      // An icon has no room for the count, so the tooltip carries it.
+      favorites.title = `Bookmarked only (${favoriteCount})`;
+      favorites.setAttribute("aria-label", favorites.title);
       favorites.setAttribute("aria-pressed", String(favoritesOnly));
       favorites.disabled = crossing;
       short.hidden = crossing || !favoritesOnly || selected.length === 0 || startable;
