@@ -1,6 +1,6 @@
 # State
 
-Updated: 2026-11-03 (OLL 29, 49, 50 hint text)
+Updated: 2026-11-03 (OLL hint text, Verify Space and x)
 
 ## Current task
 Task 6 (custom sets). Not started. Likely bigger than one session: split it in this file before writing code.
@@ -22,12 +22,13 @@ Task 6 (custom sets). Not started. Likely bigger than one session: split it in t
 - OLL, status banner, card menu 2D/3D (11-01), undo (11-02), favorites (11-03, 4487d58, 72e3c5d). All owner confirmed.
 - 5b (2026-11-03), not yet owner confirmed. 17c4553: h toggles prefs.showNotes; Reveal shows the hint (showNotes || revealed, like names). 448c3cd: favorites are "bookmarks" in UI copy only, MDI bookmark icon (outline off, filled on), key b. dd12e28: h label on the Hints toggle; home "Bookmarked only" is an icon toggle, count in its tooltip. 45fe4bf: n always toggles names, Enter is Next in Drill and Cross, Next label "enter / num.". d6f0d06: Enter yields only to a :focus-visible control. npm run check exit 0, 7620 tests.
 - 0affff2 (2026-11-03): hint text for OLL 29 WTF, 49 Squeezy, 50 Anti-Squeezy now matches docs/oll.csv. Data only, not yet owner checked.
+- c933129 (2026-11-03): Verify Match is also Space (after Check), Mismatch is also x; 1, 2 and numpad unchanged. Not yet owner checked. npm run check exit 0, 7623 tests.
 
 ## Next (owner)
-- Check 5b in the browser (see last session's handoff list) and the three new OLL hints.
+- Check 5b in the browser (see last session's handoff list) the three new OLL hints, and Verify's Space and x.
 - README. Owner writes it. Credit CubeHead.
 - Push main to origin. Pushing deploys production.
-- Project notes Accessibility line: add h (hints) and b (bookmark). n and Enter now match it.
+- Project notes Accessibility line: add h (hints), b (bookmark), and Verify's Space (Match) and x (Mismatch).
 
 ## Open decisions
 None.
@@ -42,9 +43,9 @@ None.
 - A gallery card, and Drill with auto-reveal, always show the hint, since both count as revealed.
 - Undo history is in memory only; a reload, going home, Restart or import clears it.
 - chooseAlt and chooseCross do not update undo's mark, so undoing past them drops the alternate picked.
-- Disabled topbar Undo may still change its border on hover (.topbar button:hover).
-- "Could not wipe this browser's storage." is a notice, so it closes after 10 s like the other Clear feedback.
+- Disabled topbar Undo may still change its border on hover (.topbar button:hover). "Could not wipe this browser's storage." is a notice, so it closes after 10 s like the other Clear feedback.
 - A successful save still clears any banner (persist calls status.show(null)).
+- x is global dontKnow, so in Learn x also grades "Don't know" (owner accepted). Space twice in Verify checks then matches.
 - Gallery tooltip does not appear on touch devices by design. Gallery tiles do not mark bookmarks.
 - Merge import takes the union of bookmarks, so an import can bring back one removed locally.
 - Save files from before per-mode sets migrate with empty Drill, Verify and Gallery sets.
