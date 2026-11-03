@@ -150,13 +150,13 @@ export function createHome({ modes, sets, onMode, onSet, onShuffle, onRotation, 
       }
       const crossing = mode === "cross";
       start.node.disabled = !startable;
-      favorites.textContent = `Favorites only (${favoriteCount})`;
+      favorites.textContent = `Bookmarked only (${favoriteCount})`;
       favorites.setAttribute("aria-pressed", String(favoritesOnly));
       favorites.disabled = crossing;
       short.hidden = crossing || !favoritesOnly || selected.length === 0 || startable;
       if (!crossing) {
         const needed = MIN_CASES[mode];
-        short.textContent = `${LABEL[mode]} needs ${needed === 1 ? "a favorite" : `${needed} favorites`} in the chosen sets.`;
+        short.textContent = `${LABEL[mode]} needs ${needed === 1 ? "a bookmarked case" : `${needed} bookmarked cases`} in the chosen sets.`;
       }
       // A gallery has no order to shuffle and no AUF to turn; Cross has neither
       // to choose.

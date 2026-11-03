@@ -97,12 +97,12 @@ describe("isFavoriteKey", () => {
   const favorite = (key: string, over: Partial<{ typing: boolean; modifier: boolean; repeat: boolean }> = {}) =>
     isFavoriteKey({ key, typing: false, modifier: false, repeat: false, ...over });
 
-  it("is f in either case, and no other key", () => {
-    expect([favorite("f"), favorite("F"), favorite("g")]).toEqual([true, true, false]);
+  it("is b in either case, and no other key", () => {
+    expect([favorite("b"), favorite("B"), favorite("f")]).toEqual([true, true, false]);
   });
 
   it("yields to a note, a browser shortcut and auto-repeat", () => {
-    expect([favorite("f", { typing: true }), favorite("f", { modifier: true }), favorite("f", { repeat: true })]).toEqual([false, false, false]);
+    expect([favorite("b", { typing: true }), favorite("b", { modifier: true }), favorite("b", { repeat: true })]).toEqual([false, false, false]);
   });
 
   it("is never an Action, so undo cannot reach it", () => {

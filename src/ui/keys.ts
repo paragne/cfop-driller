@@ -47,7 +47,7 @@ export function actionForKey({ key, typing, modifier, repeat, control = false, c
 // Not an Action: a favorite edits progress, not the screen, so undo never
 // sees it, like an alg star.
 export const isFavoriteKey = ({ key, typing, modifier, repeat }: KeyInput): boolean =>
-  !typing && !modifier && !repeat && key.toLowerCase() === "f";
+  !typing && !modifier && !repeat && key.toLowerCase() === "b";
 
 export type Step = "back" | "forward" | "start" | "end";
 
@@ -68,7 +68,7 @@ export const editingKey = (target: EventTarget | null): boolean =>
 // `onStep` says whether it used the key, so an arrow with no 3D view to step
 // keeps its default. `nextAvailable` says whether Drill's Next button is the
 // one currently on screen, checked fresh on every keydown. `onFavorite` runs on
-// every f and must ignore a screen with no case up.
+// every b and must ignore a screen with no case up.
 export function bindKeys(onAction: (action: Action) => void, onStep: (step: Step) => boolean, nextAvailable: () => boolean, onFavorite: () => void): void {
   const typing = (e: KeyboardEvent) => e.target instanceof HTMLTextAreaElement;
 

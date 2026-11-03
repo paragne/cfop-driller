@@ -1,3 +1,5 @@
+import { BOOKMARK_ICON, BOOKMARK_OUTLINE_ICON } from "./icons.ts";
+
 export function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   className: string,
@@ -61,16 +63,16 @@ export function onStarClick(container: HTMLElement, onStar: (algIndex: number) =
   });
 }
 
-// The case's own heart, beside its name. Unrelated to the alg stars, which
+// The case's own bookmark, beside its name. Unrelated to the alg stars, which
 // pick the alg a case plays.
 export function favoriteButton(onClick: () => void) {
   const node = el("button", "favorite");
   node.type = "button";
-  node.setAttribute("aria-label", "Favorite this case");
+  node.setAttribute("aria-label", "Bookmark this case");
   node.addEventListener("click", onClick);
   const show = (on: boolean): void => {
     node.setAttribute("aria-pressed", String(on));
-    node.textContent = on ? "♥" : "♡";
+    node.innerHTML = on ? BOOKMARK_ICON : BOOKMARK_OUTLINE_ICON;
   };
   return { node, show };
 }

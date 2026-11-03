@@ -29,7 +29,7 @@ export function createFlashcard({ onReveal, onDontKnow, onKnow, onNext, onNote, 
   const stage = createPlayPanel(play);
   figure.append(stage.element);
   const name = el("p", "name");
-  // Outside the name, so a hidden name still leaves the heart to press.
+  // Outside the name, so a hidden name still leaves the bookmark to press.
   const favorite = favoriteButton(onFavorite);
   const nameRow = el("div", "name-row");
   nameRow.append(name, favorite.node);
