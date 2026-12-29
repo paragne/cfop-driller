@@ -27,8 +27,8 @@ dist-ssr
 references/
 
 .env
-.env.*!.env.example
-.devcontainer/.git-identity
+.env.*
+!.env.example
 # impeccable-ignore-start
 **/.impeccable/config.local.json
 **/.impeccable/hook.cache.json
@@ -43,3 +43,10 @@ references/
 **/.impeccable/live/cache/
 **/.impeccable/live/*.png
 # impeccable-ignore-end
+
+# Local tooling and notes
+/.*/
+!/.github/
+!/.impeccable/
+*.local.md
+/private/

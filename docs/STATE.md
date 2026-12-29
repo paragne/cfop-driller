@@ -19,10 +19,10 @@ Task 6 (custom sets). Not started. Likely bigger than one session: split it in t
 
 ## Done
 - Setup through cleanup (2026-10-15 to 10-23), Squeegee and Stairs swaps (10-25). Owner confirmed.
-- OLL, status banner, card menu 2D/3D (11-01), undo (11-02), favorites (11-03, 4487d58, 72e3c5d). All owner confirmed.
-- 5b (2026-11-03), not yet owner confirmed. 17c4553: h toggles prefs.showNotes; Reveal shows the hint (showNotes || revealed, like names). 448c3cd: favorites are "bookmarks" in UI copy only, MDI bookmark icon (outline off, filled on), key b. dd12e28: h label on the Hints toggle; home "Bookmarked only" is an icon toggle, count in its tooltip. 45fe4bf: n always toggles names, Enter is Next in Drill and Cross, Next label "enter / num.". d6f0d06: Enter yields only to a :focus-visible control. npm run check exit 0, 7620 tests.
-- 0affff2 (2026-11-03): hint text for OLL 29 WTF, 49 Squeezy, 50 Anti-Squeezy now matches docs/oll.csv. Data only, not yet owner checked.
-- c933129 (2026-11-03): Verify Match is also Space (after Check), Mismatch is also x; 1, 2 and numpad unchanged. Not yet owner checked. npm run check exit 0, 7623 tests.
+- OLL, status banner, card menu 2D/3D (11-01), undo (11-02), favorites (11-03, 0c15bb6, 07df288). All owner confirmed.
+- 5b (2026-11-03), not yet owner confirmed. 4ab7232: h toggles prefs.showNotes; Reveal shows the hint (showNotes || revealed, like names). 756cce5: favorites are "bookmarks" in UI copy only, MDI bookmark icon (outline off, filled on), key b. a77822e: h label on the Hints toggle; home "Bookmarked only" is an icon toggle, count in its tooltip. 4310abe: n always toggles names, Enter is Next in Drill and Cross, Next label "enter / num.". 84cfd18: Enter yields only to a :focus-visible control. npm run check exit 0, 7620 tests.
+- 9609f17 (2026-11-03): hint text for OLL 29 WTF, 49 Squeezy, 50 Anti-Squeezy now matches docs/oll.csv. Data only, not yet owner checked.
+- 569c1ef (2026-11-03): Verify Match is also Space (after Check), Mismatch is also x; 1, 2 and numpad unchanged. Not yet owner checked. npm run check exit 0, 7623 tests.
 
 ## Next (owner)
 - Check 5b in the browser (see last session's handoff list) the three new OLL hints, and Verify's Space and x.
